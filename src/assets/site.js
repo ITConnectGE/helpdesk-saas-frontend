@@ -62,3 +62,40 @@ form?.addEventListener('submit', e => {
   location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
   $('#sent').hidden = false;
 });
+
+// Clips of the real system: play while on screen, pause on request
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, cl = $('.cl');
+$$('.vid').forEach(box => {
+  const v = $('video', box), b = $('.vp', box), li = cl?.contains(box) ? $$('[data-clip]', cl) : [];
+  let hold = calm, seen = false;
+  const sync = () => { b.textContent = v.paused ? b.dataset.play : b.dataset.pause; };
+  const play = () => v.play().catch(() => {});
+  v.controls = false; b.hidden = false;
+  b.addEventListener('click', () => { hold = !v.paused; hold ? v.pause() : play(); });
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (hold) return; seen ? play() : v.pause(); }, { threshold: .35 }).observe(box);
+  const pickClip = (x, go) => {
+    li.forEach(y => { y.setAttribute('aria-pressed', y === x); $('i', y).style.transform = ''; });
+    const u = cl.dataset.base + x.dataset.clip + '-' + cl.dataset.lang;
+    v.poster = u + '.webp'; v.src = u + '.mp4'; v.setAttribute('aria-label', $('b', x).textContent); go ? play() : sync();
+  };
+  li.forEach(x => x.addEventListener('click', () => { hold = false; pickClip(x, true); }));
+  if (li.length) {
+    v.addEventListener('ended', () => pickClip(li[(li.findIndex(x => x.getAttribute('aria-pressed') === 'true') + 1) % li.length], seen && !hold));
+    v.addEventListener('timeupdate', () => { const x = li.find(y => y.getAttribute('aria-pressed') === 'true'); if (v.duration) $('i', x).style.transform = `scaleX(${v.currentTime / v.duration})`; });
+  }
+  sync();
+});
+
+// Enlarge a screen without leaving the page
+$$('[data-zoom]').forEach(a => a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || !window.HTMLDialogElement) return;
+  e.preventDefault();
+  const d = document.createElement('dialog'), im = $('img', a).cloneNode(), x = document.createElement('button');
+  d.className = 'zoom'; x.textContent = a.dataset.zoom; x.className = 'btn'; d.append(im, x); document.body.append(d);
+  d.addEventListener('click', () => d.close()); d.addEventListener('close', () => { d.remove(); a.focus(); }); d.showModal();
+}));
+
+// Illustrations rest while off screen
+const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('run', e.isIntersecting)));
+$$('.street,.art').forEach(s => io.observe(s));

@@ -4,6 +4,8 @@ import { content } from './src/content.mjs';
 import { ui } from './src/ui.mjs';
 import { modules, plans, addons, billing } from './src/modules.mjs';
 import { integrations, cats } from './src/integrations.mjs';
+import { art, street } from './src/art.mjs';
+import { caps, media, clips } from './src/media.mjs';
 import { phases, months, total } from './src/history.mjs';
 import { demos, boardDemo, hookDemo } from './src/demos.mjs';
 const site = JSON.parse(readFileSync('site.config.json', 'utf8'));
@@ -101,13 +103,20 @@ const by = k => modules.find(m => m.k === k);
 const logoOf = (x, root, i) => x.logo ? `<img src="${root}assets/logos/${x.logo}" alt="" class="lg-${x.k}">` : ico(by(x.m));
 const band = (t, home, one = '') => `<section class="band"><div class="wrap"><div><h2>${h(t.bandT)}</h2><p>${h(t.bandP)}</p></div><a class="btn light" href="${home}#contact"${one ? ` data-one="${h(one)}"` : ''}>${h(t.pickNone)}</a></div></section>`;
 
+const video = (c, root, k, t, label, solo) => `<div class="vid"><video ${solo ? 'loop ' : ''}muted playsinline controls preload="none" width="1280" height="800" poster="${root}assets/vid/${k}-${c.lang}.webp" src="${root}assets/vid/${k}-${c.lang}.mp4" aria-label="${h(label)}"></video><button type="button" class="vp" hidden data-play="${h(t.clip.play)}" data-pause="${h(t.clip.pause)}">${h(t.clip.play)}</button></div>`;
+const clipsBlock = (c, root, t) => { const i = L(c);
+  return `<section class="section clips" id="screens"><div class="wrap"><h2>${h(t.clip.h)}</h2><p class="sub">${h(t.clip.p)}</p><div class="cl" data-base="${root}assets/vid/" data-lang="${c.lang}">
+${video(c, root, clips[0][0], t, clips[0][2][i])}<ol>${clips.map(([k, m, a, b], j) => `<li style="--c:${by(m).c}"><button type="button" data-clip="${k}" aria-pressed="${!j}">${ico(by(m))}<span><b>${h(a[i])}</b><small>${h(b[i])}</small></span><i></i></button></li>`).join('')}</ol></div></div></section>`; };
+const gallery = (c, root, t, ks) => { const i = L(c); return `<ul class="gal${ks.length === 1 ? ' one' : ''}">${ks.map(k => `<li><a href="${root}assets/img/${k}-${c.lang}.webp" data-zoom="${h(t.clip.close)}"><img loading="lazy" width="1600" height="${k === 'portal' ? 1000 : ['ticket', 'visits', 'invoices', 'deals', 'calendar', 'analytics'].includes(k) ? 996 : 1000}" src="${root}assets/img/${k}-${c.lang}.webp" alt="${h(caps[k][i])}"></a><p>${h(caps[k][i])}</p></li>`).join('')}</ul>`; };
+
 const homeBody = (c, root) => {
   const i = L(c), t = tr(ui, i), p = parts(c, root), M = tr(modules, i), D = { t, raw: ui, i, h, root, M, ints: tr(integrations, i) };
   const pickable = ['tickets', 'visits', 'fleet', 'finance', 'hr', 'crm', 'sms', 'chat', 'reports', 'mcp'];
   return `
 <section class="hero"><div class="wrap"><h1>${h(t.h1)}</h1><p class="lead">${h(t.lead)}</p>
 <fieldset class="picks"><legend class="vh">${h(t.price.need)}</legend>${pickable.map(k => { const m = M[modules.indexOf(by(k))]; return `<label style="--c:${m.c}"><input type="checkbox" value="${k}" data-name="${h(m.name)}">${ico(m)}<span>${h(m.name)}</span></label>`; }).join('')}</fieldset>
-<p class="acts"><a class="btn" id="pickcta" href="#contact" data-some="${h(t.pickCta)}" data-none="${h(t.pickNone)}">${h(t.pickNone)}</a></p></div></section>
+<p class="acts"><a class="btn" id="pickcta" href="#contact" data-some="${h(t.pickCta)}" data-none="${h(t.pickNone)}">${h(t.pickNone)}</a></p></div>${street}</section>
+${clipsBlock(c, root, t)}
 <section class="boardsec"><div class="wrap"><div class="row"><h2>${h(t.boardT)}</h2><p class="sub">${h(t.boardP)}</p></div>${boardDemo(D)}</div></section>
 <section class="logos"><div class="wrap"><h2>${h(t.logosT)}</h2><ul>${integrations.filter(x => x.top).map(x => `<li><a href="integrations/${x.k}/">${logoOf(x, root, i)}<span>${h(x.name[i])}</span></a>${x.ready ? '' : `<small>${h(t.ask)}</small>`}</li>`).join('')}</ul><p class="more"><a href="integrations/">${h(t.logosAll)}</a></p></div></section>
 <section class="section" id="modules"><div class="wrap"><h2>${h(t.modT)}</h2><p class="sub">${h(t.modP)}</p>
@@ -115,7 +124,6 @@ const homeBody = (c, root) => {
 <p class="more"><a href="modules/">${h(t.modAll)}</a></p></div></section>
 <section class="section tint" style="--m:${by('fleet').c}"><div class="wrap"><h2>${h(t.spot)}</h2><p class="sub">${h(t.fleet.hint)}</p>${demos.fleet(D)}<p class="more"><a href="modules/fleet/">${h(by('fleet').name[i])}: ${h(t.more)}</a></p></div></section>
 ${customBlock(D)}
-${p.screens}
 ${p.portals}
 <section class="section teaser"><div class="wrap"><h2>${h(t.hist.teaser)}</h2><p class="sub">${h(t.hist.p.replace('{n}', total.toLocaleString('en-US').replace(/,/g, '\u00a0')))}</p>${histChart(c, t, 'history/')}<p class="more"><a href="history/">${h(t.hist.more)}</a></p></div></section>
 ${p.updates}
@@ -138,10 +146,11 @@ const moduleBody = (c, root, k) => {
   const D = { t, raw: ui, i, h, root, M, ints: tr(integrations, i) };
   const demo = m.demo === 'sides' ? parts(c, root).sides : m.demo ? `<div class="wrap">${['act', 'reports', 'mcp', 'route', 'fleet', 'finance', 'sms', 'hr', 'crm'].includes(m.demo) ? `<h2>${h(t.tryT)}</h2>` : ''}${demos[m.demo](D)}<p class="fine">${h(t.demoNote)}</p></div>` : '';
   const related = k === 'finance' ? ['act', 'reports'] : k === 'act' ? ['finance', 'reports'] : k === 'visits' ? ['fleet'] : k === 'fleet' ? ['visits'] : k === 'ai' ? ['mcp'] : k === 'mcp' ? ['ai'] : k === 'reports' ? ['act', 'analytics'] : [];
-  return `<div style="--m:${m.c}"><section class="mhead"><div class="wrap"><p class="crumb"><a href="../">${h(t.mods.h)}</a></p><div class="mt">${ico(m)}<p>${h(m.name)}</p></div><h1>${h(m.h)}</h1><p class="lead">${h(m.p)}</p><a class="btn light" href="../../#contact" data-one="${h(m.name)}">${h(t.pickNone)}</a></div></section>
+  return `<div style="--m:${m.c}"><section class="mhead"><div class="wrap"><div><p class="crumb"><a href="../">${h(t.mods.h)}</a></p><div class="mt">${ico(m)}<p>${h(m.name)}</p></div><h1>${h(m.h)}</h1><p class="lead">${h(m.p)}</p><a class="btn light" href="../../#contact" data-one="${h(m.name)}">${h(t.pickNone)}</a></div>${art(k)}</div></section>
+${media[k]?.[0] ? `<section class="section onec"><div class="wrap"><h2>${h(t.clip.one)}</h2><p class="sub">${h(clips.find(x => x[0] === media[k][0])[3][i])}</p>${video(c, root, media[k][0], t, clips.find(x => x[0] === media[k][0])[2][i], 1)}</div></section>` : ''}
 ${demo ? `<section class="${m.demo === 'sides' ? 'sidesec' : 'section tint'}">${demo}</section>` : ''}
 <section class="section"><div class="wrap"><h2>${h(t.what)}</h2><dl class="feats">${m.f.map(([a, b]) => `<div><dt>${h(a)}</dt><dd>${h(b)}</dd></div>`).join('')}</dl>${related.length ? `<p class="rel">${related.map(r => { const q = M[modules.indexOf(by(r))]; return `<a href="../${r}/" style="--c:${q.c}">${ico(q)}${h(q.name)}</a>`; }).join('')}</p>` : ''}</div></section>
-${m.shot ? `<section class="shotsec"><div class="wrap"><h2>${h(t.shotT)}</h2><div class="shot"><a href="${root}assets/img/${m.shot}-${c.lang}.webp"><img loading="lazy" width="1600" height="${m.shot === 'portal' ? 1000 : 996}" src="${root}assets/img/${m.shot}-${c.lang}.webp" alt="${h(m.name)}"></a></div></div></section>` : ''}
+${media[k] ? `<section class="shotsec"><div class="wrap"><h2>${h(t.clip.real)}</h2>${gallery(c, root, t, media[k].slice(1))}</div></section>` : ''}
 ${ints.length ? `<section class="section intsec"><div class="wrap"><h2>${h(t.intT)}</h2><ul class="intl">${ints.map(x => `<li><div class="lg">${logoOf(x, root, i)}</div><p><a href="../../integrations/${x.k}/"><b>${h(x.name[i])}</b></a>${h(x.p[i])}${x.ready ? '' : ` <mark>${h(t.ask)}</mark>`}</p></li>`).join('')}</ul></div></section>` : ''}
 <section class="extra"><div class="wrap"><div><h2>${h(t.xT)}</h2><p class="sub">${h(t.xP)}</p><p class="more"><a href="../../#contact" data-one="${h(m.name)}">${h(t.xCta)}</a></p></div><ul>${m.x.map(x => `<li>${h(x)}</li>`).join('')}</ul></div></section></div>
 <a class="nextm" style="--c:${nx.c}" href="../${nx.k}/"><span class="wrap"><small>${h(t.next)}</small><b>${h(nx.name)}</b><span>${h(nx.h)}</span></span></a>`;
