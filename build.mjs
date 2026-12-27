@@ -95,11 +95,11 @@ const parts = (c, root) => {
 <table class="pairs"><tbody>${c.langRows.map(([a, b]) => `<tr><td lang="ka">${h(a)}</td><td lang="en">${h(b)}</td></tr>`).join('')}</tbody></table></div></section>`,
     contact: `<section class="section contact" id="contact"><div class="wrap"><div><h2>${h(c.contactTitle)}</h2><p class="sub">${h(c.contactLead)}</p>
 <dl><div><dt>${h(c.phone)}</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div><div><dt>${h(c.email)}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div><div><dt>${h(c.address)}</dt><dd>${h(c.addressVal)}</dd></div></dl></div>
-<form novalidate data-to="${site.email}" data-subject="${h(c.form.subject)}: ${h(site.name)}" data-err="${h(c.form.err)}">
+<form novalidate${site.leadUrl ? ` data-post="${h(site.leadUrl)}" data-busy="${h(c.form.busy)}" data-ok="${h(c.form.ok)}"` : ''} data-to="${site.email}" data-subject="${h(c.form.subject)}: ${h(site.name)}" data-err="${h(c.form.err)}">
 ${[['name', 'name', 1], ['company', 'organization', 0]].map(([k, ac, r]) => `<label>${h(c.form[k])}<input name="${k}" data-label="${h(c.form[k])}" autocomplete="${ac}"${r ? ' required' : ''}><span class="err" role="alert"></span></label>`).join('')}
 <label class="full">${h(c.form.contact)}<input name="contact" data-label="${h(c.form.contact)}" required><span class="err" role="alert"></span></label>
 <label class="full">${h(c.form.msg)}<textarea name="msg" rows="3" data-want="${h(t.preMods)}" data-plan="${h(t.prePlan)}" data-label="${h(c.form.msg)}"></textarea><span class="err" role="alert"></span></label>
-<div class="full"><button class="btn">${h(c.form.send)}</button><p class="hint">${h(c.form.note)}</p><p id="sent" role="status" hidden>${h(c.form.done)} <a href="mailto:${site.email}">${site.email}</a></p></div>
+<div class="full"><input class="vh" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">${h(c.form.send)}</button><p class="hint">${h(site.leadUrl ? c.form.notePost : c.form.note)}</p><p id="ok" role="status" tabindex="-1" hidden></p><p id="sent" role="status" hidden>${h(c.form.done)} <a href="mailto:${site.email}">${site.email}</a></p></div>
 </form></div></section>`
   };
 };

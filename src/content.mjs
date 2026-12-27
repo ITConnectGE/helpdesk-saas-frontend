@@ -41,7 +41,7 @@ ka: {
   months: ['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'],
   mods: {tickets:'თიქეთები',visits:'ვიზიტები',crm:'CRM',finance:'ფინანსები',hr:'HR',dashboard:'დაშბორდი',analytics:'ანალიტიკა',companies:'კომპანიები','customer-portal':'კლიენტის პორტალი',chat:'ჩატი',files:'ფაილები',fleet:'ავტოპარკი',games:'თამაშები',calendar:'კალენდარი',notifications:'შეტყობინებები',settings:'პარამეტრები',mobile:'მობილური',integrations:'ინტეგრაციები',platform:'პლატფორმა'},
   contactTitle: 'ნახეთ სისტემა თქვენს მაგალითზე', contactLead: 'სახელი და ნომერი საკმარისია. დემო უფასოა და არაფერს გავალდებულებთ.',
-  form: {name:'სახელი',company:'კომპანია',contact:'ტელეფონი ან ელფოსტა',msg:'რისი მოგვარება გინდათ? (სურვილისამებრ)',send:'მოითხოვეთ დემო',note:'ღილაკი გახსნის თქვენს ელფოსტას შევსებული წერილით. გაგზავნა თქვენზეა.',done:'თუ ელფოსტა არ გაიხსნა, მოგვწერეთ პირდაპირ:',subject:'მოთხოვნა საიტიდან',err:'შეავსეთ ეს ველი'},
+  form: {name:'სახელი',company:'კომპანია',contact:'ტელეფონი ან ელფოსტა',msg:'რისი მოგვარება გინდათ? (სურვილისამებრ)',send:'მოითხოვეთ დემო',note:'ღილაკი გახსნის თქვენს ელფოსტას შევსებული წერილით. გაგზავნა თქვენზეა.',done:'თუ ელფოსტა არ გაიხსნა, მოგვწერეთ პირდაპირ:',subject:'მოთხოვნა საიტიდან',err:'შეავსეთ ეს ველი',notePost:'თქვენს მონაცემებს მხოლოდ თქვენთან დასაკავშირებლად გამოვიყენებთ.',busy:'იგზავნება…',ok:'მოთხოვნა მივიღეთ. მალე დაგიკავშირდებით.'},
   phone:'ტელეფონი', email:'ელფოსტა', address:'მისამართი', addressVal:'თბილისი, ჭავჭავაძის გამზირი 37მ',
   footer:'{name} არის {company}-ის პროდუქტი.'
 },
@@ -86,7 +86,7 @@ en: {
   months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
   mods: {tickets:'Tickets',visits:'Visits',crm:'CRM',finance:'Finance',hr:'HR',dashboard:'Dashboard',analytics:'Analytics',companies:'Companies','customer-portal':'Customer portal',chat:'Chat',files:'Files',fleet:'Fleet',games:'Games',calendar:'Calendar',notifications:'Notifications',settings:'Settings',mobile:'Mobile',integrations:'Integrations',platform:'Platform'},
   contactTitle: 'See the system on your own example', contactLead: 'A name and a number are enough. The demo is free and commits you to nothing.',
-  form: {name:'Name',company:'Company',contact:'Phone or e-mail',msg:'What do you want to solve? (optional)',send:'Request a demo',note:'The button opens your e-mail app with the message filled in. You press send.',done:'If your e-mail app did not open, write to us directly:',subject:'Request from the website',err:'Fill in this field'},
+  form: {name:'Name',company:'Company',contact:'Phone or e-mail',msg:'What do you want to solve? (optional)',send:'Request a demo',note:'The button opens your e-mail app with the message filled in. You press send.',done:'If your e-mail app did not open, write to us directly:',subject:'Request from the website',err:'Fill in this field',notePost:'We use your details only to get back to you.',busy:'Sending…',ok:'We have your request and will be in touch soon.'},
   phone:'Phone', email:'E-mail', address:'Address', addressVal:'37M Chavchavadze Avenue, Tbilisi',
   footer:'{name} is a product of {company}.'
 }};

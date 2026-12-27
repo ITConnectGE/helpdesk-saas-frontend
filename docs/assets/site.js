@@ -37,9 +37,9 @@ if (tabs.length) {
 
 // Updates filter
 
-// Contact: no backend yet, so the form opens a filled-in e-mail
+// Contact: goes to the CRM; if that fails (or is not set up), a filled-in e-mail opens instead
 const form = $('form');
-form?.addEventListener('submit', e => {
+form?.addEventListener('submit', async e => {
   e.preventDefault();
   let bad = null;
   $$('[required]', form).forEach(f => {
@@ -48,9 +48,24 @@ form?.addEventListener('submit', e => {
     if (miss) bad ??= f;
   });
   if (bad) return bad.focus();
-  const body = $$('input,textarea', form).filter(f => f.value.trim()).map(f => `${f.dataset.label}: ${f.value.trim()}`).join('\r\n');
-  location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
+  const btn = $('button', form), ok = $('#ok'), label = btn.textContent;
+  if (form.dataset.post) {
+    if (btn.disabled) return;
+    const v = k => form.elements[k].value.trim(), to = v('contact');
+    btn.disabled = true; btn.textContent = form.dataset.busy; ok.hidden = $('#sent').hidden = true;
+    try {
+      const r = await fetch(form.dataset.post, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({ name: v('name'), company: v('company'), [to.includes('@') ? 'email' : 'phone']: to, message: v('msg'), _honey: v('_honey'), page: location.pathname + location.search }),
+      });
+      if (!r.ok) throw r.status;
+      form.reset(); ok.textContent = form.dataset.ok; ok.hidden = false; ok.focus();
+      return;
+    } catch { /* fall through to e-mail, so the request is not lost */ } finally { btn.disabled = false; btn.textContent = label; }
+  }
+  const body = $$('input:not([name=_honey]),textarea', form).filter(f => f.value.trim()).map(f => `${f.dataset.label}: ${f.value.trim()}`).join('\r\n');
   $('#sent').hidden = false;
+  location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
 });
 
 // Clips of the real system: play while on screen, pause on request
