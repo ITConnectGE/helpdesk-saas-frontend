@@ -324,3 +324,17 @@ if (msg) {
   };
   fill(); $('#pickcta')?.addEventListener('click', fill); $$('.picks input').forEach(p => p.addEventListener('change', fill));
 }
+
+// Security page: a sign-in attempt lands on top of the activity list.
+const watch = document.getElementById('watch');
+if (watch) {
+  const list = watch.querySelector('ol'), filters = [...watch.querySelectorAll('[data-f]')];
+  const apply = f => { filters.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); for (const li of list.children) li.hidden = f !== 'all' && li.dataset.k !== f; };
+  filters.forEach(b => b.addEventListener('click', () => apply(b.dataset.f)));
+  watch.querySelectorAll('.who button').forEach(b => b.addEventListener('click', () => {
+    const li = document.createElement('li'); li.dataset.k = b.dataset.cat; li.className = 'fresh';
+    for (const [tag, text, cls] of [['span', b.dataset.kind, 'k'], ['b', b.dataset.text], ['code', b.dataset.ip], ['time', watch.dataset.now]]) { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; li.append(e); }
+    list.prepend(li); while (list.children.length > 7) list.lastChild.remove();
+    apply('all');
+  }));
+}

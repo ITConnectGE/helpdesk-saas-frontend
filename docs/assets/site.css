@@ -572,3 +572,21 @@ form [aria-invalid=true]{border-color:#c2410c}
   .probs,.fresh3{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.log li.new,.chip.pop,.tcard [data-f],.ans,.tk{animation:none}.inv i,.rows i,.b-sum i{transition:none}}
+
+/* security page: the activity list */
+.watch .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem clamp(2rem,5vw,4rem);align-items:start}
+.watch h3{font-size:1rem;margin-top:1.75rem}
+.who{display:grid;gap:.5rem;margin-top:.75rem;justify-items:start}
+.who button,.fl2 button{font:inherit;font-size:.95rem;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:.6rem .95rem;min-height:44px}
+.who button:hover,.fl2 button:hover{border-color:var(--link)}
+.fl2{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
+.fl2 button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.feed ol{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;min-height:20rem}
+.feed li{display:grid;grid-template-columns:6.5rem minmax(0,1fr) auto;gap:.1rem 1rem;align-items:baseline;padding:.8rem 1.1rem;border-bottom:1px solid var(--line)}
+.feed li:last-child{border-bottom:0}.feed li[hidden]{display:none}
+.feed li b{font-weight:500;line-height:1.4}.feed li code{grid-column:2;font-size:.82rem;color:var(--soft)}
+.feed li time{grid-column:3;grid-row:1;font-size:.85rem;color:var(--soft)}
+.feed .k{font-size:.85rem;font-weight:600;color:#1f5f99}.feed [data-k=no] .k{color:#b42318}.feed [data-k=ch] .k{color:var(--soft)}
+.feed [data-k=no]{background:#fef4f3}
+@media (prefers-reduced-motion:no-preference){.feed .fresh{animation:drop .35s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-.6rem)}}}
+@media (max-width:800px){.watch .wrap{grid-template-columns:minmax(0,1fr)}.feed li{grid-template-columns:minmax(0,1fr) auto}.feed .k{grid-column:1}.feed li b,.feed li code{grid-column:1/-1}.feed li time{grid-column:2}}

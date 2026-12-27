@@ -209,6 +209,14 @@ const priceBody = (c, root) => {
 
 const platBody = (c, root) => { const t = tr(ui, L(c)); return `<section class="section lead-s plat"><div class="wrap"><h1>${h(t.plat.h)}</h1><p class="lead">${h(t.plat.p)}</p></div></section>${parts(c, root).support}${band(t, '../')}`; };
 
+const secBody = (c, root) => { const t = tr(ui, L(c)), S = t.sec; const cats = Object.fromEntries(ui.sec.cats.map(([k, n]) => [k, n[L(c)]]));
+  const row = ([k, x, ip, at]) => `<li data-k="${k}"><span class="k">${h(cats[k])}</span><b>${h(x)}</b><code>${ip}</code><time>${at}</time></li>`, one = x => Array.isArray(x) ? x[L(c)] : x;
+  return `<section class="section lead-s"><div class="wrap"><h1>${h(S.h)}</h1><p class="lead">${h(S.p)}</p></div></section>
+<section class="section tint watch" id="watch" data-now="${h(S.now)}"><div class="wrap"><div><h2>${h(S.feedT)}</h2><p class="sub">${h(S.feedP)}</p>
+<h3>${h(S.tryT)}</h3><div class="who">${ui.sec.go.map(([k, n, x, ip, cat]) => `<button type="button" data-cat="${cat}" data-kind="${h(cats[cat])}" data-text="${h(one(x))}" data-ip="${ip}">${h(one(n))}</button>`).join('')}</div><p class="fine">${h(S.rule)}</p></div>
+<div class="feed"><div class="fl2" role="group" aria-label="${h(S.filt)}">${ui.sec.cats.map(([k, n], j) => `<button type="button" data-f="${k}" aria-pressed="${!j}">${h(one(n))}</button>`).join('')}</div><ol aria-live="polite">${ui.sec.rows.map(([k, x, ip, at]) => row([k, one(x), ip, at])).join('')}</ol></div></div></section>
+<section class="section" style="--m:var(--navy)"><div class="wrap"><h2>${h(S.what)}</h2><dl class="feats">${ui.sec.f.map(([a, b]) => `<div><dt>${h(one(a))}</dt><dd>${h(one(b))}</dd></div>`).join('')}</dl></div></section>${band(t, '../')}`; };
+
 const newsTeaser = (c, t) => { const i = L(c); return `<section class="section"><div class="wrap"><h2>${h(newsText.home[i])}</h2><ul class="fresh3">${fresh.slice(0, 3).map(([k, m, , , a, b]) => `<li style="--c:${by(m).c}"><a href="updates/#new-${k}">${ico(by(m))}<b>${h(a[i])}</b></a><p>${h(b[i])}</p></li>`).join('')}</ul><p class="more"><a href="updates/">${h(newsText.all[i])}</a></p></div></section>`; };
 const updatesBody = (c, root) => {
   const i = L(c), t = tr(ui, i), N = tr(newsText, i);
@@ -236,6 +244,7 @@ for (const c of Object.values(content)) {
   for (const x of integrations) put(`integrations/${x.k}/`, `${x.name[i]}: {name}`, x.p[i], (c, r) => intBody(c, r, x.k));
   put('pricing/', `${t.price.h}: {name}`, t.price.p, priceBody);
   put('platform/', `${t.plat.h}: {name}`, t.plat.p, platBody);
+  put('security/', `${ui.nav.find(x => x[0] === 'security/')[1][i]}: {name}`, t.sec.p, secBody);
   put('updates/', `${c.updatesPage}: {name}`, c.updatesLead, updatesBody);
   // the old history address leads to the merged page
   mkdirSync(base + 'history', { recursive: true });
