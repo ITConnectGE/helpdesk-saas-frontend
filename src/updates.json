@@ -1,0 +1,962 @@
+[
+ {
+  "month": "2026-12",
+  "items": [
+   {
+    "type": "feature",
+    "module": "files",
+    "ka": "ახალი ფაილ მენეჯერი ყველა შენახულ ფაილს ერთ ადგილას აგროვებს — საქაღალდეებით, ძებნით, გადახედვით, თეგებით, ატვირთვით, ნაგვის ყუთით და ყოველი გაგზავნილი ინვოისის PDF-ით.",
+    "en": "A new file manager brings every stored file into one place, with folders, search, preview, tags, uploads, trash, and a copy of every invoice PDF sent."
+   },
+   {
+    "type": "feature",
+    "module": "fleet",
+    "ka": "ავტოპარკის GPS მოდული ნებისმიერ პროვაიდერთან მუშაობს: მანქანები დაშბორდის რუკაზე, მარშრუტები, სიჩქარის გრაფიკი, სერვისის ჩანაწერები და თითოეული მანქანის ფოტოები და დოკუმენტები.",
+    "en": "A GPS fleet module works with any provider: cars on the dashboard map, trips, speed charts, service records, and a gallery of each car's photos and documents."
+   },
+   {
+    "type": "feature",
+    "module": "visits",
+    "ka": "სპეციალისტი დღეს ტელეფონიდან მართავს: გზაში ვარ, დავიწყე, დავასრულე ან ვერ შევასრულე — ფოტოებით, კლიენტის ხელმოწერითა და ჩეკლისტით.",
+    "en": "Specialists run their day from the phone: on my way, started, done or couldn't do, with photo proof, the client's signature and a checklist."
+   },
+   {
+    "type": "feature",
+    "module": "visits",
+    "ka": "თითოეული ადამიანის დღე რუკაზე მარშრუტად ჩანს — A, B, C, მგზავრობის დროითა და საცობებით; ყოველ ვიზიტს თავისი პინი აქვს, დღევანდელი მარშრუტები კი დაშბორდზეც ჩანს.",
+    "en": "Each person's day is drawn as a route on the map, A to B to C, with drive times and traffic; every visit has its own pin and today's routes show on the dashboard."
+   },
+   {
+    "type": "feature",
+    "module": "visits",
+    "ka": "განმეორებადი ვიზიტები, თვის ხედი, დილის შეჯამება თითოეული სპეციალისტისთვის, დღის დაფა ყველას დატვირთვით და ეტაპობრივი ფორმა, რომელიც შემდეგ თავისუფალ დროს გთავაზობს.",
+    "en": "Repeating visits, a month view, a morning brief for each specialist, a day board showing everyone's load, and a step-by-step form that suggests the next free time."
+   },
+   {
+    "type": "feature",
+    "module": "dashboard",
+    "ka": "ყველას შეუძლია საკუთარი დაშბორდის აწყობა: ვიჯეტების დამატება, გადაადგილება და ზომის შეცვლა, ცოცხალი გადახედვა, ნებისმიერი ანალიტიკური ბარათის, კალენდრის, აქტიური გარიგებების ან გადახდების განთავსება.",
+    "en": "Everyone can build their own dashboard: add, arrange and resize widgets, preview them live, and place any analytics card, a calendar, active deals or payments."
+   },
+   {
+    "type": "feature",
+    "module": "notifications",
+    "ka": "თითოეულ მოვლენაზე შეგიძლია აირჩიო, რა მოვიდეს ელფოსტით, SMS-ით, push-ით ან ზარაკით — მშვიდი საათებით, SMS ლიმიტით და ტელეფონის push-ის ტიპების გამორთვით.",
+    "en": "Choose per event what arrives by e-mail, SMS, push or the bell, with quiet hours, an SMS limit and the option to switch off kinds of phone push."
+   },
+   {
+    "type": "feature",
+    "module": "finance",
+    "ka": "ინვოისის ფორმა ახლა ეტაპობრივია — ხაზის ხარჯითა და შიდა კომენტარით; მიმღებები გადახდამდე იცვლება, ინვოისი კი შეთავაზების სახითაც შეიძლება გაიგზავნოს დადასტურებამდე.",
+    "en": "The invoice form is now a wizard with per-line cost and internal comments, recipients stay editable until paid, and an invoice can be sent as an offer awaiting confirmation."
+   },
+   {
+    "type": "improvement",
+    "module": "finance",
+    "ka": "ჩარიცხვები კლიენტის ბალანსზე ჯდება და გარიგებებს ინვოისით აღწევს; ჩარიცხვა და მაღაზიის ინვოისი გარიგებას შეიძლება მიებას, ინვოისის ნომერი კი ახლა INV-YYMM-XXXXX ფორმატისაა.",
+    "en": "Transfers go to the client's balance and reach deals through invoices; transfers and shop invoices can be linked to deals, and invoice numbers now read INV-YYMM-XXXXX."
+   },
+   {
+    "type": "feature",
+    "module": "companies",
+    "ka": "კომპანიის გვერდს დაემატა ფინანსების ჩანართი სექციებად, ვიზიტების ჩანართი კალენდრით, თიქეთები დღეების მიხედვით ბოლო 45 დღეზე; ასევე შესაძლებელია ორი კლიენტი კომპანიის გაერთიანება.",
+    "en": "A company page gains a finance tab in sections, a visits tab with a calendar, tickets by day for 45 days, and two client companies can be merged."
+   },
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "HR მოთხოვნა ერთი წერილით მთელ დამტკიცების ჯაჭვს ეგზავნება, თითოეული ტიპის მოთხოვნა ჩაირთვება/გამოირთვება, ხოლო შვებულებაში მყოფები დაშბორდზე და სამუშაოს მინიჭებისას ჩანს.",
+    "en": "HR requests go to the whole approval chain in one letter, each request type can be switched on or off, and who is on leave shows on the dashboard and when assigning work."
+   },
+   {
+    "type": "feature",
+    "module": "integrations",
+    "ka": "მთელი HR მოდული ახლა Claude-იდან იმართება: მოთხოვნები, დასწრება, თანამშრომლები და HR დოკუმენტები; მანქანის GPS დღის ვიზიტებთან შედარებაც შეიძლება.",
+    "en": "The whole HR module can be run from Claude: requests, attendance, employees and HR documents; a car's GPS day can be compared with its visits."
+   },
+   {
+    "type": "feature",
+    "module": "analytics",
+    "ka": "კომპანიებზე წვდომის რეპორტი აჩვენებს, ვინ ვის რომელი კომპანია მიანიჭა ან ჩამოართვა და რა არხით — ვები, მობილური, MCP თუ API.",
+    "en": "A company access report shows who granted or removed which company for whom, and through which channel: web, mobile, MCP or API."
+   },
+   {
+    "type": "feature",
+    "module": "games",
+    "ka": "თანამშრომლებს ახლა ერთმანეთთან სვლებიანი თამაშების, მაგალითად ჭადრაკის, თამაში შეუძლიათ — მაყურებლებით, ჩატითა და რეიტინგით.",
+    "en": "Staff can play turn-based games like chess against each other, with spectators, chat and ratings."
+   },
+   {
+    "type": "feature",
+    "module": "platform",
+    "ka": "საახალწლო იერსახე გირლიანდით, თოვლის ბაბუით და უკუთვლით, რომელიც პარამეტრებიდან ირთვება; მოგებულ გარიგებას კი ახლა კონფეტი ახლავს.",
+    "en": "A festive New Year look with a garland, Santa and a countdown, switched on from Settings, and a won deal now celebrates with confetti."
+   },
+   {
+    "type": "improvement",
+    "module": "settings",
+    "ka": "ყველას შეუძლია საკუთარი დროის სარტყლისა და ავატარის დაყენება, პარამეტრების გვერდები ქართულად ითარგმნა, აპის ვერსია კი მენიუში ჩანს.",
+    "en": "Each person can set their own time zone and avatar, the settings pages are translated into Georgian, and the app version shows in the menu."
+   }
+  ]
+ },
+ {
+  "month": "2026-11",
+  "items": [
+   {
+    "type": "feature",
+    "module": "finance",
+    "ka": "თითოეულ კლიენტს ახლა ბალანსი აქვს: ჩარიცხული თანხა ღია ინვოისებს ძველიდან ახლისკენ ფარავს, დარჩენილი ავანსად რჩება, და მისგან სასურველი ინვოისის გადახდაც შეიძლება.",
+    "en": "Each client now has a balance: received money pays open invoices oldest first, the rest is kept as an advance, and you can pay a chosen invoice from it."
+   },
+   {
+    "type": "feature",
+    "module": "finance",
+    "ka": "საბანკო გვერდი ახლა „მიღებული გადახდებია“ — KPI-ებით და ჭკვიანი მიბმით: ზუსტი თანხით, ერთი ჩარიცხვით რამდენიმე ინვოისზე, ანგარიშ-ფაქტურის ნომრით და ლარით დოლარის ინვოისის გადახდით ეროვნული ბანკის კურსით.",
+    "en": "The bank page is now \"Payments received\" with KPIs and smarter matching: exact amounts, one transfer across several invoices, VAT invoice numbers, and GEL paying USD invoices at the NBG rate."
+   },
+   {
+    "type": "feature",
+    "module": "finance",
+    "ka": "ინვოისის დიზაინერი შაბლონებით თითოეული ინვოისისთვის და სურვილისამებრ მარჟით; ინვოისების სია ახლა ჯამებიანი, დახარისხებადი ცხრილია, ინვოისი და ანგარიშ-ფაქტურა კი ბარათად იხსნება.",
+    "en": "An invoice designer with templates per invoice, optional margins, a ledger-style invoice list with totals and sorting, and invoices and VAT invoices that open as cards."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "ყოველი ინვოისი ახლა CRM-ის გარიგებაა (კონტრაქტზე — თვეში ერთი), მოგებულად ითვლება რეალური გაყიდვისას, ხოლო გარიგების მარჟა მისი ინვოისების ხარჯებს მიჰყვება.",
+    "en": "Every invoice becomes a CRM deal (one per month for contracts), won when the sale really happens, and a deal's margin follows the costs on its invoices."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "გარიგებების სია განახლდა: ეტაპების პანელი, მთავარი მაჩვენებლები წინა თვესთან შედარებით, დახარისხება და ფილტრი ყველა სვეტზე, კომპანიის ფანჯარა და დუბლირებული გარიგებების გაერთიანება.",
+    "en": "The deals list is redesigned: a stage panel, key figures with a won-vs-last-month sparkline, sort and filter on every column, a company modal, and merging duplicate deals."
+   },
+   {
+    "type": "feature",
+    "module": "analytics",
+    "ka": "CRM-ის ანალიტიკა ახლა აჩვენებს მოგებულ გარიგებებს თანამშრომლების მიხედვით და მოგებულ/კონტრაქტით დადებულ პროექტებს მენეჯერების მიხედვით; CRM დაშბორდი ზარების ნაცვლად გარიგებებს ითვლის.",
+    "en": "CRM analytics now shows won deals by person and won and contracted projects by manager, and the CRM dashboard counts deals instead of calls."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთების სიას მარცხნივ ხედების პანელი დაემატა, ძებნა და ფილტრები ერთ ზოლშია, „არ არის“ ფილტრით, ძებნა კი პასუხებსა და გამგზავნის ელფოსტასაც მოიცავს.",
+    "en": "The ticket list gets a views panel on the left and one bar for search and filters, with \"is not\" filters and search that reaches replies and sender e-mails."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთის გვერდი ჩატის სტილში გადაკეთდა, გაუგზავნელ პასუხზე გაფრთხილებს, ორიგინალი წერილი კი შეგიძლია გადაგზავნო, .eml-ად შეინახო, ამობეჭდო ან ახალ თიქეთად აქციო.",
+    "en": "The ticket page is redesigned as a chat-style thread, warns about unsent replies, and the original e-mail can be forwarded, saved as .eml, printed or turned into a new ticket."
+   },
+   {
+    "type": "feature",
+    "module": "mobile",
+    "ka": "მობილურ აპში Google-ით და Microsoft-ით შესვლა შეიძლება, ტელეფონზე კი თიქეთების, პასუხების, მოხსენიებებისა და ვიზიტების push შეტყობინებები მოდის.",
+    "en": "The mobile app supports Google and Microsoft sign-in, and phones get push notifications for tickets, replies, mentions and visits."
+   },
+   {
+    "type": "feature",
+    "module": "integrations",
+    "ka": "კლიენტებს ახლა საკუთარი API გასაღებების გამოშვება და Claude-თან MCP-ით მუშაობა შეუძლიათ — ინვოისებით, კონტრაქტებით, ჩარიცხვებითა და ვიზიტებით.",
+    "en": "Customers can issue their own API keys and work with Claude through MCP, including invoices, contracts, bank transfers and visits."
+   },
+   {
+    "type": "feature",
+    "module": "companies",
+    "ka": "თითოეულ კლიენტს ერთი გვერდი აქვს CRM-ის ჩანართით და ფინანსური ფანჯრით; შეგიძლია ატვირთო ხელშეკრულებები, მიღება-ჩაბარების აქტები და სხვა დოკუმენტები და აირჩიო, რომელი როლი დაინახავს.",
+    "en": "Each client has one page with a CRM tab and a finance window, and you can upload contracts, acceptance acts and other documents, choosing which roles see them."
+   },
+   {
+    "type": "feature",
+    "module": "calendar",
+    "ka": "კალენდარს Outlook-ის სტილის თვის ხედი დაემატა — ორი თვე გვერდიგვერდ ან სლაიდერად, სრულად ქართულად.",
+    "en": "An Outlook-style month view in the calendar, with two months side by side or as a slider, fully in Georgian."
+   },
+   {
+    "type": "feature",
+    "module": "visits",
+    "ka": "ვიზიტებს ერთი ზოლი აქვს სტატუსების ჩანართებით, ძებნით და სია/კვირა/დღის ხედებით, ხოლო ვადაგადაცილებულ ვიზიტზე SMS შეხსენება იგზავნება.",
+    "en": "Visits have one bar with status tabs, search and list, week or day views, and an SMS reminder goes out when a scheduled visit runs past its time."
+   },
+   {
+    "type": "improvement",
+    "module": "dashboard",
+    "ka": "განახლდა მთავარი გვერდი და გამშვები — შენი ღია თიქეთების რაოდენობით, რეპორტების ფილით და ბოლოს გახსნილების განყოფილებით.",
+    "en": "A redesigned home page and launcher, with your open ticket count, a Reports tile and a recently opened section."
+   },
+   {
+    "type": "improvement",
+    "module": "hr",
+    "ka": "თანამშრომლების სიაში ჩანს დარჩენილი და გამოყენებული შვებულება, შემდეგი შვებულება, მენეჯერი, დეპარტამენტი და დღევანდელი სტატუსი; ფაილის მიმაგრება ახლა Ctrl+V-ითაც შეიძლება.",
+    "en": "The employee list shows leave left and used, next leave, manager, department and today's status, with filters in the headers; paste files with Ctrl+V into any upload form."
+   }
+  ]
+ },
+ {
+  "month": "2026-10",
+  "items": [
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "მომხმარებლის პორტალი სრულად განახლდა, კლიენტებს კი გადაუდებელი შემთხვევისთვის ცალკე SOS ღილაკი აქვთ.",
+    "en": "The customer portal is redesigned, and clients can now raise an emergency with a dedicated SOS button."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "პორტალში დაემატა Messenger-ის მსგავსი ჩატი; კლიენტს პირადად მიწერა შეუძლია მხოლოდ საკუთარი კომპანიების ადამიანებისთვის.",
+    "en": "Clients can chat in the portal with Messenger-style messaging, privately and only with people from their companies."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "პორტალში დაემატა ბილინგის გვერდი ინვოისებითა და მიღებული გადახდებით, PDF-ის ჩამოტვირთვით და ინფორმაციით, ვის ეწერა ინვოისი და ვინ გადაიხადა.",
+    "en": "A billing page in the portal lists invoices and received payments, with PDF download and who was billed and who paid."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "პორტალში თიქეთის გვერდი ჩატივით მუშაობს, ახალ თიქეთში კი ფორმატირებული ტექსტი და ჩასმული სქრინშოტებია შესაძლებელი გადაადგილებად და ზომაცვლად ფანჯარაში.",
+    "en": "The portal ticket page works like a chat, and new tickets accept formatted text and pasted screenshots in a movable, resizable window."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "პორტალის რეპორტებს დაემატა კატეგორიების წრიული დიაგრამა, აქტივობის ხედი და საუკეთესო სპეციალისტები; კლიენტს შეუძლია ზარის მოთხოვნაც.",
+    "en": "Portal reports add a category pie chart, an activity view and top specialists, and clients can request a call back."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "პორტალში განახლდა კომპანიის, პირისა და პროფილის გვერდები; მომხმარებელს საკუთარი მობილურის ნომრის შეცვლაც შეუძლია.",
+    "en": "New company, person and profile pages in the portal, where users can also change their own mobile number."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "გარიგების განახლებული გვერდი აჩვენებს კლიენტის თიქეთებს; შეგიძლიათ გარიგებიდან თიქეთის გახსნა და გადახდის დაფიქსირება ინვოისის გარეშე.",
+    "en": "The redesigned deal page shows the client's tickets, lets you open a ticket from the deal and record a payment without an invoice."
+   },
+   {
+    "type": "improvement",
+    "module": "crm",
+    "ka": "გარიგებების სია ეტაპების მიხედვით ჯგუფდება, თანხის გვერდით ხარჯსა და მარჟას აჩვენებს, ხოლო გარიგების წაშლა პირდაპირ სიიდანაა შესაძლებელი.",
+    "en": "The deals list groups by stage, shows cost and margin beside the amount, and lets you bin a deal directly from the list."
+   },
+   {
+    "type": "improvement",
+    "module": "crm",
+    "ka": "კონტაქტების სია თავიდან აიწყო: ჩანს თითოეული კონტაქტის ეტაპი, საინტერესო პროდუქტი და შემდეგი დაგეგმილი ზარი.",
+    "en": "The contacts list is rebuilt around each contact's stage, product of interest and next planned call."
+   },
+   {
+    "type": "improvement",
+    "module": "finance",
+    "ka": "ინვოისის გვერდზე ისტორია ერთ ლენტაშია, დაემატა თიქეთის ამრჩევი და გადახდის დაფიქსირება კლიენტის შეტყობინების გარეშე.",
+    "en": "The invoice page has one history feed, a ticket picker and an option to record payments without notifying the client."
+   },
+   {
+    "type": "improvement",
+    "module": "companies",
+    "ka": "კომპანიის გვერდი განახლდა, ადამიანების დამატება და წაშლა კი გვერდის გადატვირთვის გარეშე ხდება.",
+    "en": "The company page is redesigned, and people can be added or removed without reloading."
+   },
+   {
+    "type": "improvement",
+    "module": "visits",
+    "ka": "ვიზიტების დღის დაფაზე თითოეულ თანამშრომელს საკუთარი ზოლი აქვს, ხოლო დაუხურავი ვიზიტები ცალკე ჩანს.",
+    "en": "The visits day board shows one lane per person and highlights visits nobody closed."
+   },
+   {
+    "type": "improvement",
+    "module": "notifications",
+    "ka": "მომხმარებლისთვის გაგზავნილ წერილებში ჩანს გამგზავნის სახელი და საკონტაქტო მონაცემები, ბმულები კი თქვენს დომენზე მიდის.",
+    "en": "Emails to customers show who wrote them, with sender name and contact details, and links point to your own domain."
+   }
+  ]
+ },
+ {
+  "month": "2026-09",
+  "items": [
+   {
+    "type": "feature",
+    "module": "finance",
+    "ka": "ხელშეკრულებები ახლა თავად ქმნის ინვოისებს ყოველთვიურად, ავტომატურად გრძელდება თვით ან წლით, და თითოეულს შეიძლება ჰქონდეს ინვოისის საკუთარი ენა.",
+    "en": "Contracts now bill themselves: invoices are generated monthly, contracts renew by month or year, and each contract can use its own invoice language."
+   },
+   {
+    "type": "feature",
+    "module": "finance",
+    "ka": "საქართველოს ბანკის ანგარიშზე შემოსული თანხები ავტომატურად უკავშირდება შესაბამის ინვოისებს, ხოლო სხვა გადარიცხვებისთვის შეგიძლიათ წესების დაწესება.",
+    "en": "Payments arriving at the Bank of Georgia account are matched to their invoices automatically, with rules for transfers that are not invoice payments."
+   },
+   {
+    "type": "feature",
+    "module": "finance",
+    "ka": "ინვოისი ახლა SMS-ითაც იგზავნება საჯარო გვერდის ბმულით, სადაც კლიენტს ბარათით გადახდა შეუძლია BOG iPay-ით; დაემატა შეხსენებები და მადლობის შეტყობინება გადახდის შემდეგ.",
+    "en": "Invoices can be sent by SMS with a public invoice page where clients pay by card via BOG iPay, plus reminders and an automatic thank-you after payment."
+   },
+   {
+    "type": "feature",
+    "module": "finance",
+    "ka": "ინვოისის შესწორება, ნაწილობრივი გადახდა, დაბრუნება და თიქეთებთან დაკავშირება უკვე შესაძლებელია, გაგზავნამდე კი წერილისა და A4 გვერდების ნახვაც შეგიძლიათ. კლიენტის მომსახურების შეჩერებაც შესაძლებელია.",
+    "en": "Invoices can be corrected, part-paid, refunded, linked to tickets and previewed as email and A4 pages before sending; a client can also be put on hold."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "გარიგებას ახლა საკუთარი გვერდი აქვს: ფორმატირებული აღწერა, მიმაგრებული დოკუმენტები, სამი პასუხისმგებელი კოლეგა, მომწოდებლები და მარჟა დღგ-ის გათვალისწინებით.",
+    "en": "Deals get their own page with a formatted description, attachments, three responsible colleagues, suppliers and a margin that accounts for VAT."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "ინვოისის გამოწერა პირდაპირ გარიგების გვერდიდანაა შესაძლებელი, მონაცემები წინასწარ შევსებულია, ხოლო გადახდები და ინვოისები ერთ ჩანართშია თავმოყრილი.",
+    "en": "Invoice a deal straight from the deal page with its details pre-filled, and track the deal's payments and invoices in one tab."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "შემოსავლის პროგნოზი ახლა გასაგებ კატეგორიებად იყოფა, ხოლო შეთანხმებასა და ხელმოწერას შორის ახალი ეტაპი დაემატა.",
+    "en": "The revenue forecast uses clear categories, and a new stage sits between agreement and signing."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "CRM-ის მიმოწერაში ახლა ფორმატირებული ტექსტი და რეაქციები გამოიყენება, ხოლო ახალ შეტყობინებაზე გარიგების გუნდი შეტყობინებას იღებს.",
+    "en": "CRM threads support formatted text and reactions, and a deal's team is notified when someone writes."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "წაშლილი CRM ჩანაწერები 90 დღით სანაგვეში ინახება, მასობრივი ქმედებების გაუქმება შეიძლება, ხოლო ორი კომპანიის გაერთიანება ოსტატის დახმარებით ხდება.",
+    "en": "Deleted CRM records go to a bin for 90 days, bulk actions can be undone, and two companies can be merged through a wizard."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "CRM-ის დაშბორდი განახლდა და აჩვენებს საუკეთესო მყიდველებს ღირებულებით ან რაოდენობით; CRM-ის ყველა გვერდზე ჩანართების ზოლი გამოჩნდა.",
+    "en": "The CRM dashboard is redesigned and shows top buyers by value or count, and a tab bar now links every CRM page."
+   },
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "შვებულების მოთხოვნა ახლა ოფიციალური განცხადებაა, რომელსაც ხელს აწერს მენეჯერი და HR, PDF-ად იგზავნება ელფოსტით და არცერთი მოთხოვნა უყურადღებოდ არ რჩება.",
+    "en": "Vacation requests become a formal statement signed by manager and HR, emailed as a PDF, with HR notified so no request goes unanswered."
+   },
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "თანამშრომლის ბეიჯი QR კოდით, რომელიც ადასტურებს, კვლავ მუშაობს თუ არა ადამიანი კომპანიაში; ფერები და შრიფტი კომპანიის მიხედვით რეგულირდება.",
+    "en": "Issue employee badges with a QR code that confirms whether the person still works there, with colours and fonts set per company."
+   },
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "ორგანიზაციული სქემა აჩვენებს, ვინ ვის ექვემდებარება, რანგების მიხედვით.",
+    "en": "An org chart shows who reports to whom, drawn by rank."
+   },
+   {
+    "type": "feature",
+    "module": "dashboard",
+    "ka": "დაშბორდის რუკაზე კომპანიის ავტომობილები რეალურ დროში ჩანს GPS მონაცემებით.",
+    "en": "The dashboard map shows the company's own vehicles live from GPS tracking."
+   },
+   {
+    "type": "feature",
+    "module": "settings",
+    "ka": "თითოეულ კომპანიას შეუძლია თიქეთების ელფოსტის საკუთარი ხელმოწერის შექმნა, დაჭერადი ტელეფონის ნომრებითა და ჩაშენებული ლოგოთი.",
+    "en": "Each company can design its own ticket email signature, with clickable phone numbers and an embedded logo."
+   },
+   {
+    "type": "improvement",
+    "module": "platform",
+    "ka": "აპლიკაციას ახალი დიზაინი აქვს: გვერდითი მენიუ ჩამოსაშლელი ქვეგვერდებით, განახლებული მთავარი დაშბორდი და უფრო ფართო თიქეთის გვერდი.",
+    "en": "A redesigned look across the app: new sidebar with folding sub-pages, a rebuilt home dashboard and a roomier ticket page."
+   },
+   {
+    "type": "improvement",
+    "module": "tickets",
+    "ka": "თიქეთების, ინვოისების, HR მოთხოვნებისა და CRM სიებში შეგიძლიათ სვეტების არჩევა, თითოეულ სვეტზე ფილტრი და გვერდზე ჩანაწერების რაოდენობის მითითება.",
+    "en": "Lists for tickets, invoices, HR requests and CRM let you choose columns, filter under each one and set how many rows to show."
+   }
+  ]
+ },
+ {
+  "month": "2026-08",
+  "items": [
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "CRM სრულად განახლდა დაფის სტილის დიზაინით: კონტაქტები, კომპანიები, პაიპლაინი, ზარები, თეგები და კომპანიის შექმნა პირდაპირ ფორმიდან.",
+    "en": "The CRM was rebuilt with a board-style design: contacts, companies, pipeline, calls, tags and inline company creation."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "CRM-ს დაემატა გარიგებები — პასუხისმგებლით, ცვლილებების ისტორიით, გაყიდვების დაშბორდით და სიგნალით, როცა კონტაქტთან კომუნიკაცია შეწყდა.",
+    "en": "CRM deals arrived, with owners, a history of who did what, a sales dashboard, and a signal when a contact has gone quiet."
+   },
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "CRM-ს შეუძლია ვებსაიტის ფორმებიდან ლიდების მიღება, SMS-იანი ავტომატიზაციების გაშვება თანხმობის შემოწმებით და ზარების Outlook-ში გადატანა.",
+    "en": "The CRM can capture website form submissions as leads, run automations with SMS and consent checks, and push callbacks into Outlook."
+   },
+   {
+    "type": "feature",
+    "module": "integrations",
+    "ka": "CRM API და Claude-ის ინსტრუმენტები CRM-ის ავტომატურად მართვის საშუალებას იძლევა, უსაფრთხო განმეორებით და საცდელი ჩაწერით.",
+    "en": "A CRM API and a set of Claude tools let automation drive the CRM, with safe retries and dry-run writes."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთი ახლა ინახავს წყაროს — აირჩიეთ გახსნისას, მართეთ პარამეტრებში, გახადეთ სავალდებულო და ნახეთ რეპორტებში.",
+    "en": "Tickets now record their source; pick it when opening a ticket, manage sources in settings, make it mandatory, and report on it."
+   },
+   {
+    "type": "feature",
+    "module": "visits",
+    "ka": "ვიზიტებს დაემატა დღის კალენდარი გადათრევით დაგეგმვით — ვიზიტის შესაქმნელად უბრალოდ მონიშნეთ დრო ბადეზე.",
+    "en": "Visits got a day calendar with drag-and-drop scheduling; draw a slot on the grid to create a visit."
+   },
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "HR გადავიდა მომხმარებლის პროფილში: შვებულების ჯამები, წლიური კალენდარი, წლის მიხედვით ლიმიტი და გადატანა, ასევე დასწრება, რომელსაც თანამშრომელი თავად ხედავს.",
+    "en": "HR moved into the user profile, with leave totals, a year calendar, per-year vacation entitlement and carry-over, and attendance employees can read."
+   },
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "შვებულების არჩევისას ჩანს უკვე დაჯავშნილი დღეები და ლიმიტის გადაჭარბების შედეგი, დასწრების კალენდარი კი ხსნის, რატომაა დღე ცარიელი.",
+    "en": "The vacation picker shows days already booked and what going over costs, and the attendance calendar explains blank days."
+   },
+   {
+    "type": "feature",
+    "module": "platform",
+    "ka": "ვიზიტები, CRM, დაშბორდი, თიქეთები და მომხმარებლის რედაქტირების ფორმა ახლა ქართულადაც არის თარგმნილი.",
+    "en": "Visits, CRM, the dashboard, tickets and the user edit form are now translated into Georgian."
+   },
+   {
+    "type": "feature",
+    "module": "settings",
+    "ka": "API ტოკენებს ახლა შეიძლება ვადა მიეთითოს, სოციალური ავტორიზაცია კი ავტომატურად უკავშირდება არსებულ ანგარიშს.",
+    "en": "API tokens can now be set to expire, and social sign-in links automatically to an existing account."
+   },
+   {
+    "type": "improvement",
+    "module": "calendar",
+    "ka": "კალენდარში HR ჩანაწერები ბმულით, სტატუსით და საათებით ჩანს, თიქეთების ვადები კი ხედს აღარ გადატვირთავს.",
+    "en": "HR entries in the calendar show a link, status and hours, and ticket due dates no longer crowd the view."
+   },
+   {
+    "type": "improvement",
+    "module": "platform",
+    "ka": "მუქი რეჟიმი მოიხსნა, პროფილის გვერდი კი ვერტიკალურ ჩანართებზე გადავიდა და ენის გადამრთველი მიმოხილვაშია.",
+    "en": "Dark mode was removed, and the profile page now uses vertical tabs with the language switch on Overview."
+   }
+  ]
+ },
+ {
+  "month": "2026-07",
+  "items": [
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "ადმინისტრატორს შეუძლია HR მოთხოვნების რედაქტირება და სხვა თანამშრომლის სახელით შექმნა; თანამშრომლების შეჯამებას ცხრილის ხედი დაემატა.",
+    "en": "Admins can edit HR requests and file them on behalf of other employees; the employee summary now has a table view."
+   },
+   {
+    "type": "improvement",
+    "module": "tickets",
+    "ka": "თიქეთის გვერდით პანელში კომპანია ახლა მის თიქეთების სიაზე გადადის, ხოლო დაბლოკილი დახურვისას ჩანს, რომელი ღია ვიზიტი უშლის ხელს.",
+    "en": "The company in a ticket's sidebar links to that company's ticket list, and a blocked close now explains which open visit is in the way."
+   }
+  ]
+ },
+ {
+  "month": "2026-06",
+  "items": [
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "SLA პოლიტიკები პრიორიტეტის მიხედვით წესებით ახლა ცენტრალიზებულად იმართება, თიქეთის SLA ტაიმერის შეჩერება და განახლება კი შესაძლებელია.",
+    "en": "SLA policies with per-severity rules can be managed centrally, and a ticket's SLA clock can be paused and resumed."
+   },
+   {
+    "type": "feature",
+    "module": "notifications",
+    "ka": "ყოველდღიური SLA შეჯამება ელფოსტით აჩვენებს ვადაგადაცილებულ და რისკის ქვეშ მყოფ თიქეთებსა და გაჭიანურებულ ვიზიტებს კომპანიების მიხედვით — ინდივიდუალური ჩართვით, გაგზავნის დროით და „გაგზავნე ახლავე“ ღილაკით.",
+    "en": "A daily SLA digest email lists overdue and at-risk tickets and stale visits, grouped by company, with per-user opt-in, send time and a Send now button."
+   },
+   {
+    "type": "feature",
+    "module": "dashboard",
+    "ka": "თანამშრომლისა და მომხმარებლის დაშბორდზე კომპანიების რუკა აჩვენებს ყველა ლოკაციას, გამოყოფს SLA დარღვევებს და მოლოდინში მყოფ ვიზიტებს და პირდაპირ გაფილტრულ სიაზე გადადის.",
+    "en": "A company map on the staff and customer dashboards shows every location, highlights SLA breaches and pending visits, and links straight to the filtered list."
+   },
+   {
+    "type": "feature",
+    "module": "platform",
+    "ka": "ზედა პანელში ახალი ძიება შედეგებს აკრეფისთანავე აჩვენებს, რელევანტურობით დალაგებულს და სიტყვების რიგისგან დამოუკიდებლად.",
+    "en": "A new live search in the top bar finds results as you type, ranked by relevance and independent of word order."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "უპასუხო მომხმარებლის თიქეთები მოინიშნება და სიის თავში მაგრდება, დაშბორდზე კი მოციმციმე შეტყობინება ჩნდება.",
+    "en": "Unanswered customer tickets are flagged and pinned to the top, with a blinking alert on the dashboard."
+   },
+   {
+    "type": "improvement",
+    "module": "tickets",
+    "ka": "თიქეთის დახურვა აღარ არის შესაძლებელი, სანამ მასზე მიბმული ვიზიტი ჯერ კიდევ მოლოდინშია.",
+    "en": "A ticket can no longer be closed while it still has pending visits attached."
+   },
+   {
+    "type": "improvement",
+    "module": "companies",
+    "ka": "კომპანიის გვერდი ახლა ჩანართებადაა დაყოფილი და აქტიურ თიქეთებთან ერთად ბოლოს დახურულებსაც აჩვენებს.",
+    "en": "The company page is now organized in tabs and shows recently closed tickets alongside active ones."
+   },
+   {
+    "type": "improvement",
+    "module": "customer-portal",
+    "ka": "რამდენიმე კომპანიის მქონე მომხმარებლებს თიქეთების სიაში კომპანიის სვეტი უჩანთ, აქტივობის ლენტი კი ნომრის ნაცვლად კომპანიის სახელს აჩვენებს.",
+    "en": "Customers with several companies see a Company column in their tickets list, and the activity feed shows company names instead of numbers."
+   }
+  ]
+ },
+ {
+  "month": "2026-05",
+  "items": [
+   {
+    "type": "feature",
+    "module": "platform",
+    "ka": "ინტერფეისი ახლა ქართულადაც არის ხელმისაწვდომი ენის გადამრთველით, ხოლო მომხმარებლისთვის გაგზავნილი წერილები მის არჩეულ ენაზე მიდის.",
+    "en": "The interface is now available in Georgian, with a language switcher; customer emails follow each user's preferred language."
+   },
+   {
+    "type": "feature",
+    "module": "integrations",
+    "ka": "შემომავალ webhook-ებს შეუძლიათ კომპანიისთვის თიქეთების ავტომატურად გახსნა — 4-ნაბიჯიანი ოსტატით, სიხშირისა და დღიური ლიმიტებით და ბოროტად გამოყენებისას ავტომატური გათიშვით.",
+    "en": "Inbound webhooks can open tickets for a company automatically, with a 4-step setup wizard, rate and daily limits, and auto-disable on abuse."
+   },
+   {
+    "type": "feature",
+    "module": "visits",
+    "ka": "თიქეთიდან შესაძლებელია ვიზიტის მოთხოვნა და კოორდინატორისთვის გადაცემა; მოთხოვნილი ვიზიტები ჩანს დაშბორდზე და აქტივობის ლენტში.",
+    "en": "Staff can request a visit from a ticket and hand it to the coordinator; requested visits appear on the dashboard and in the activity feed."
+   },
+   {
+    "type": "feature",
+    "module": "visits",
+    "ka": "ვიზიტების სია გადაკეთდა კომპაქტურ ცხრილად Excel-ის სტილის სვეტის ფილტრებით, თარიღის სწრაფი არჩევით და 14-დღიანი დიაგრამით.",
+    "en": "The visits list was redesigned as a compact table with Excel-style column filters, quick date picking and a 14-day bar chart."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "რამდენიმე კომპანიაზე მიბმული მომხმარებლები იღებენ მრავალკომპანიურ პორტალს — კომპანიების მიმოხილვით, სიით და დაშბორდის ბარათით.",
+    "en": "Customers linked to several companies get a multi-company portal with a company overview, list and dashboard card."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "მომხმარებლებს თავად შეუძლიათ SMS-ით ორფაქტორიანი ავტორიზაციის ჩართვა, შესვლების ისტორიის ნახვა და ვიზიტების ექსპორტი რეპორტებიდან.",
+    "en": "Customers can turn SMS two-factor login on themselves, view their login history, and export visits from Reports."
+   },
+   {
+    "type": "feature",
+    "module": "dashboard",
+    "ka": "დაშბორდზე დაემატა „რა არის ახალი“ ბარათი, სადაც ახალი ფუნქციები დეტალებით ჩანს.",
+    "en": "A \"What's new\" card on the dashboard announces new features, with details in a popup."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთების სიას დაემატა „წაუკითხავი“ ფილტრი, ხოლო თიქეთზე მიბმული ვიზიტები ახლა გვერდიდან გაუსვლელად, ფანჯარაში იხსნება.",
+    "en": "The tickets list gained an Unread filter, and visits linked to a ticket now open in a modal without leaving the page."
+   },
+   {
+    "type": "improvement",
+    "module": "customer-portal",
+    "ka": "მომხმარებლის პორტალში ავატარებსა და თანამშრომლებზე დაჭერით პროფილი იხსნება, რეპორტებში კი ფილტრები ზემოთაა და თარიღის სწრაფი არჩევანი დაემატა.",
+    "en": "In the customer portal, avatars and employees are clickable to their profiles, and Reports now has filters first and quick date presets."
+   },
+   {
+    "type": "improvement",
+    "module": "platform",
+    "ka": "სწრაფი ბმულების მენიუ განახლდა — დაჯგუფებული, სუფთა და მობილურზე მორგებული; ტექნიკური სამუშაოების გვერდი კი თავად ახლდება.",
+    "en": "The Shortcuts menu was redesigned: grouped, cleaner and mobile-friendly; the maintenance page now refreshes itself automatically."
+   }
+  ]
+ },
+ {
+  "month": "2026-04",
+  "items": [
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთების Outlook-ის მსგავსი გაყოფილი ხედი: თიქეთი სიის გვერდით იხსნება, პასუხს იქვე წერ და პანელების ზომას თავად არეგულირებ.",
+    "en": "Outlook-style split view for tickets: preview a ticket beside the list, reply inline and drag the divider to resize."
+   },
+   {
+    "type": "feature",
+    "module": "platform",
+    "ka": "მუქი რეჟიმი, რომელიც პროფილის მენიუდან ირთვება და ყველა გვერდზე მუშაობს.",
+    "en": "Dark mode, switchable from the profile menu and covering every page."
+   },
+   {
+    "type": "feature",
+    "module": "settings",
+    "ka": "შესვლა Google-ის ან Microsoft-ის ანგარიშით; შესვლის გვერდიც განახლდა და ველებს შევსებისთანავე ამოწმებს.",
+    "en": "Sign in with a Google or Microsoft account, alongside a redesigned login page with live form checks."
+   },
+   {
+    "type": "feature",
+    "module": "integrations",
+    "ka": "Claude-ს ახლა HelpDesk-თან დაკავშირება შეუძლია და თიქეთებთან, ვიზიტებთან, კომპანიებთან და ყოველთვიურ რეპორტებთან მუშაობს; წვდომა API ტოკენებით იმართება, მხოლოდ წაკითხვის ან ჩაწერის უფლებით.",
+    "en": "Connect Claude to HelpDesk to work with tickets, visits, companies and monthly reports, using API tokens with read-only or read-write access."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთზე შეგიძლია კოლეგას შეახსენო, ან საკუთარ თავს შეხსენება გაუგზავნო; SMS-ში თიქეთის ბმულიც მიდის.",
+    "en": "Poke a teammate on a ticket to nudge them, or yourself as a reminder; the SMS includes a link to the ticket."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "ზედა პანელში თიქეთის შექმნის ღილაკი დაემატა, ასე რომ თიქეთს ნებისმიერი გვერდიდან შექმნი.",
+    "en": "A New Ticket button in the top bar lets you create a ticket from any page."
+   },
+   {
+    "type": "feature",
+    "module": "integrations",
+    "ka": "AI პროვაიდერად შეგიძლია Google Gemini აირჩიო; რეკომენდებული მოდელია Gemini 2.5 Flash.",
+    "en": "Google Gemini can be chosen as the AI provider, with Gemini 2.5 Flash recommended."
+   },
+   {
+    "type": "improvement",
+    "module": "dashboard",
+    "ka": "დაშბორდი განახლდა: ყურადსაღები საკითხები პირველ ადგილზეა, სტატუსები თანამშრომლების მიხედვით ჩანს, ანალიტიკა და ლიდერბორდი კი ცალკე გვერდზე გადავიდა.",
+    "en": "Redesigned dashboard that puts what needs attention first, shows status counts per employee and moves analytics and the leaderboard to their own page."
+   },
+   {
+    "type": "improvement",
+    "module": "tickets",
+    "ka": "თიქეთების ფილტრები გამარტივდა: მზა ნაკრებები, ძებნა, ჩამოსაშლელი ღილაკები და რამდენიმე კომპანიის ერთდროული არჩევა; სიაში სტატუსი ახლა მკაფიოდ იკითხება.",
+    "en": "Simpler ticket filter bar with presets, search and dropdown pills, a multi-select company filter, and a readable status label in the list."
+   },
+   {
+    "type": "improvement",
+    "module": "tickets",
+    "ka": "თიქეთის ახალი გვერდი, სადაც მიმოწერა ჩატის მსგავსად იკითხება.",
+    "en": "A new conversation-style ticket page that reads like a chat thread."
+   },
+   {
+    "type": "improvement",
+    "module": "settings",
+    "ka": "მომხმარებლის პროფილისა და რედაქტირების გვერდები გადაკეთდა: კომპაქტური თავსართი და ჩანართები.",
+    "en": "User profile and edit pages redesigned into a compact header with tabs."
+   },
+   {
+    "type": "improvement",
+    "module": "dashboard",
+    "ka": "აქტივობის ჟურნალი ჩანაწერებს აჯგუფებს „დღეს“, „გუშინ“ და თარიღების მიხედვით, დროს პირველს აჩვენებს და მიუთითებს, მოქმედება API-დან, ელფოსტიდან თუ მობილურიდან მოვიდა.",
+    "en": "The activity feed groups entries under Today, Yesterday and dates, shows the time first and marks whether an action came from the API, email or mobile."
+   }
+  ]
+ },
+ {
+  "month": "2026-03",
+  "items": [
+   {
+    "type": "feature",
+    "module": "crm",
+    "ka": "დაემატა CRM მოდული კონტაქტებისა და გაყიდვების სამართავად — საკუთარი დაშბორდით, ნავიგაციით და ექსპორტით.",
+    "en": "New CRM module for managing contacts and sales work, with its own dashboard, navigation bar and export."
+   },
+   {
+    "type": "feature",
+    "module": "chat",
+    "ka": "ჩატი რეალურ დროში მუშაობს: პასუხები, რეაქციები, ჯგუფური ჩატები, ნახვის სტატუსი და ამომხტარი ფანჯრები, 30 წუთში წაუკითხავ შეტყობინებაზე კი ელფოსტით შეხსენება მოდის.",
+    "en": "Real-time chat with replies, reactions, group chats, seen status and pop-up windows, plus an email reminder for messages unread after 30 minutes."
+   },
+   {
+    "type": "feature",
+    "module": "platform",
+    "ka": "დაემატა AI ასისტენტის მოდული — ჩატის ვიჯეტი, რომელიც პასუხს რეალურ დროში წერს და ჩატის გვერდით პანელზე მიმაგრდება.",
+    "en": "New AI Assistant module: ask questions in a chat widget that answers live and can be pinned to the chat sidebar."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთის პასუხებსა და ახალ თიქეთებს დაემატა ტექსტის რედაქტორი @მონიშვნებით — მონიშნული კოლეგები ავტომატურად ემატებიან ადრესატებში.",
+    "en": "Ticket replies and new tickets get a rich text editor with @mentions, and mentioned colleagues are added to the email recipients."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთებს დაემატა შიდა შენიშვნები, რომლებსაც მხოლოდ თანამშრომლები ხედავენ — ადგილზე რედაქტირებითა და ცვლილებების ისტორიით, დახურულ თიქეთებზეც.",
+    "en": "Tickets now have internal notes visible only to staff, with inline editing and edit history, also on closed tickets."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "„ჩემი დღე“ საშუალებას გაძლევთ თიქეთები დღევანდელ სიაში დაამაგროთ, ხოლო სამუშაო ტაიმერი აღრიცხავს, ვინ და რამდენ ხანს მუშაობს თიქეთზე.",
+    "en": "My Day lets you pin tickets to today's list, and a work timer logs who is working on a ticket and for how long."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთის გვერდი და სია განახლების გარეშე ცოცხლად ახლდება, პასუხი მყისიერად იგზავნება და დაემატა ბრაუზერის push შეტყობინებები.",
+    "en": "Ticket pages and lists update live without reloading, replies send instantly, and browser push notifications are supported."
+   },
+   {
+    "type": "feature",
+    "module": "dashboard",
+    "ka": "დაშბორდი ახლა ვიჯეტებისგან შედგება, რომელთა განლაგებაც შეგიძლიათ — 16 ვიჯეტი, მათ შორის საუკეთესო თანამშრომლები და თიქეთების ტრენდები.",
+    "en": "The dashboard is now built from widgets you can arrange, with 16 widgets including Top Performers and new ticket trend lines."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "გვერდით პანელში ჩანს კომპანიები აქტიური და წაუკითხავი თიქეთების რაოდენობით, სასწრაფო და ვადაგადაცილებული ნიშნებით, შენახული ფილტრებით და მიუნიჭებელი თიქეთებით.",
+    "en": "The sidebar lists companies with active and unread ticket counts, urgent and overdue markers, plus saved filter bookmarks and Unassigned tickets."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "მომხმარებლის პორტალი განახლდა: ქმედებებზე ორიენტირებული დაშბორდი, მიმოწერა ჩატის ფორმატში, პირველი პასუხის დრო და ცალკე პროფილისა და უსაფრთხოების ჩანართები.",
+    "en": "Redesigned customer portal: action-focused dashboard, conversations as chat bubbles, first response times and separate Profile and Security tabs."
+   },
+   {
+    "type": "feature",
+    "module": "platform",
+    "ka": "დაემატა დოკუმენტაციის მოდული შიდა დოკუმენტებისთვის — კატეგორიებით, ვერსიებით, წვდომის კონტროლით და Markdown-ის მხარდაჭერით.",
+    "en": "New Documentation module for internal docs with categories, versions, access control and Markdown support."
+   },
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "თანამშრომლებს შეუძლიათ ხელფასის ავანსის ან ზეგანაკვეთური სამუშაოს მოთხოვნა — ზეგანაკვეთური საათები დროის შუალედიდან ავტომატურად ითვლება.",
+    "en": "Employees can request a salary advance or overtime, with overtime hours calculated automatically from the time range."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "პარამეტრებში შეგიძლიათ შექმნათ პასუხის შაბლონები და თიქეთებზე პასუხისას ხელახლა გამოიყენოთ.",
+    "en": "Reply templates can be set up in Settings and reused when answering tickets."
+   },
+   {
+    "type": "feature",
+    "module": "integrations",
+    "ka": "დაემატა REST API თიქეთებისთვის, ვიზიტებისთვის, შეტყობინებებისთვის, ჩატისთვის და HR დასწრება-მოთხოვნებისთვის, რომელსაც მობილური აპლიკაცია იყენებს.",
+    "en": "New REST API for tickets, visits, notifications, chat and HR attendance and requests, powering the mobile app."
+   },
+   {
+    "type": "improvement",
+    "module": "tickets",
+    "ka": "თიქეთებთან მუშაობა გამარტივდა: სწრაფი გადახედვა, ძიება თიქეთის შინაარსში და გადასატანი, ზომაცვლადი შექმნის ფანჯარა, რომელიც ზომას იმახსოვრებს.",
+    "en": "Faster ticket handling: quick-view preview, search inside ticket content, and a draggable, resizable create ticket window that remembers its size."
+   }
+  ]
+ },
+ {
+  "month": "2026-02",
+  "items": [
+   {
+    "type": "feature",
+    "module": "visits",
+    "ka": "ახალი ვიზიტების მოდული: დაგეგმე ადგილზე ვიზიტი, მონაწილეებს ავტომატურად მიუვათ ელფოსტა, SMS და კალენდრის მოსაწვევი, ვიზიტს მონიშნავ შესრულებულად და შექმნი პირდაპირ თიქეთიდან.",
+    "en": "New Visits module: schedule on-site visits with email and SMS notifications, calendar invites, a mark-done step and a visit created straight from a ticket."
+   },
+   {
+    "type": "feature",
+    "module": "visits",
+    "ka": "ვიზიტების რეპორტი ფილტრებით და Excel/CSV ექსპორტით, დაშბორდზე კი მოსალოდნელი ვიზიტების ვიჯეტი.",
+    "en": "Visits report with filters and Excel/CSV export, plus an upcoming-visits widget on the dashboard."
+   },
+   {
+    "type": "feature",
+    "module": "chat",
+    "ka": "თანამშრომლებისთვის დახურული ჩატი ფაილებისა და სურათების დაცული გაზიარებით, ტელეფონზეც მოხერხებული.",
+    "en": "Private staff chat with secure file and image attachments, built to work well on phones."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "რამდენიმე თიქეთი შეგიძლია ერთ მთავარ თიქეთში გააერთიანო, ხოლო მასობრივი მოქმედებებით ბევრი თიქეთი ერთდროულად წაშალო, გაანაწილო ან გააერთიანო.",
+    "en": "Merge several tickets into one main ticket, and delete, assign or merge many tickets at once with bulk actions."
+   },
+   {
+    "type": "feature",
+    "module": "settings",
+    "ka": "ორფაქტორიანი ავთენტიფიკაცია ახლა მუშაობს ელფოსტით, SMS-ით და ავთენტიფიკატორის აპლიკაციით; ადმინს შეუძლია მომხმარებელს 2FA გაუთიშოს.",
+    "en": "Two-factor sign-in now supports email, SMS and authenticator apps, and admins can turn off 2FA for a user."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთების სიაში სვეტების სათაურებს Excel-ის მსგავსი მრავალარჩევითი ფილტრები დაემატა: სტატუსი, კატეგორია, პასუხისმგებელი და კომპანია.",
+    "en": "Excel-style multi-select filters in the ticket list column headers for status, category, assignee and company."
+   },
+   {
+    "type": "feature",
+    "module": "calendar",
+    "ka": "განახლებული კალენდარი ფილტრებით, სადაც ჩანს დასვენების დღეები, მივლინებები, ბიულეტენები და ვიზიტები.",
+    "en": "Redesigned calendar with event filters that also shows days off, business trips, sick leave and visits."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "მომხმარებლის პორტალში თიქეთების რეპორტის Excel/CSV ექსპორტი და თიქეთის მოვლენების ჩვენება მიმოწერაში.",
+    "en": "Customers can now export their ticket reports to Excel/CSV and see ticket events inline in the conversation."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "პასუხს ფაილებს გადმოათრევით დაურთავ, თიქეთის ხელახლა გახსნისას ფაილსაც მიამაგრებ, ყველა დანართს კი ერთ ZIP-ად ჩამოტვირთავ.",
+    "en": "Drag and drop several files into a reply, attach files when reopening a ticket, and download all attachments as one ZIP."
+   },
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "HR-ში თანამშრომლების გვერდი ბარათებით, შეტყობინებები ახალ მოთხოვნებზე და დასადასტურებელი მოთხოვნების მთვლელი.",
+    "en": "HR gets an employees page with a card layout, notifications for new requests and a badge for requests awaiting approval."
+   },
+   {
+    "type": "feature",
+    "module": "analytics",
+    "ka": "მომხმარებლის პროფილზე თიქეთების გრაფიკები თვეების, კატეგორიებისა და კომპანიების მიხედვით, დროის ფილტრით და დახურული თიქეთების თვიური შედარებით.",
+    "en": "User profiles show ticket charts by month, category and company with a time filter, plus a month-over-month closed tickets card."
+   },
+   {
+    "type": "feature",
+    "module": "settings",
+    "ka": "ბილინგის, კალენდრისა და ჩატის მოდულები პარამეტრებიდან ირთვება და ითიშება; პარამეტრებს ახალი განლაგება და გვერდითი მენიუ აქვს.",
+    "en": "Billing, calendar and chat can be switched on or off per workspace, and settings got a new layout with a sticky side menu."
+   },
+   {
+    "type": "feature",
+    "module": "notifications",
+    "ka": "ადმინს ეცნობება ახალი დარეგისტრირებული მომხმარებლების შესახებ, რომლებსაც როლი ჯერ არ აქვთ, და ისინი როლის მინიჭებამდე გამოყოფილია.",
+    "en": "Admins are notified about newly registered users waiting for a role, and those users are highlighted until one is assigned."
+   },
+   {
+    "type": "improvement",
+    "module": "tickets",
+    "ka": "თიქეთის შექმნის ფანჯარა ახლა ერთ ეკრანზე ეტევა, პასუხის ველი იზრდება, ხოლო თუ თიქეთი პასუხის წერისას დაიხურა, სისტემა მის ხელახლა გახსნას შემოგთავაზებს.",
+    "en": "Redesigned create-ticket window that fits on one screen, with a resizable reply box and a prompt to reopen if a ticket was closed while you were replying."
+   },
+   {
+    "type": "improvement",
+    "module": "analytics",
+    "ka": "ყოველთვიურ რეპორტებს ახალი მთავარი გვერდი აქვს, ცხრილებში კომპანიის სვეტი დაემატა, გრაფიკები კი ელფოსტასა და PDF-ში სწორად ჩანს.",
+    "en": "Monthly reports have a new reports hub, a company column in ticket tables and charts that display properly in email and PDF."
+   },
+   {
+    "type": "improvement",
+    "module": "notifications",
+    "ka": "თიქეთის წერილებს ერთიანი ხელმოწერა აქვს, პასუხის To/Cc ველები კი გარე და ხელით დამატებულ ადრესატებსაც ინახავს.",
+    "en": "Ticket emails carry a unified signature, and reply To/Cc suggestions keep external and manually added recipients."
+   },
+   {
+    "type": "improvement",
+    "module": "platform",
+    "ka": "ბრენდირებული შეცდომის გვერდები და განახლებული შეფასების გვერდები, ასევე მრავალი გასწორება ტელეფონისა და პლანშეტისთვის.",
+    "en": "Branded error pages and redesigned customer feedback pages, plus many layout fixes for phones and tablets."
+   }
+  ]
+ },
+ {
+  "month": "2026-01",
+  "items": [
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთის წერილები ახლა სწორად ლაგდება ერთ მიმოწერად Outlook-ში, Gmail-სა და Apple Mail-ში, მთელ საუბარს ციტირებს, მომხმარებლის პასუხი კი სწორ თიქეთზე ხვდება.",
+    "en": "Ticket emails now thread properly in Outlook, Gmail and Apple Mail, quote the full conversation, and customer replies land on the right ticket."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "To და CC ველებს ავტოშევსება და კომპანიის კონტაქტების შეთავაზებები აქვს; შიდა თიქეთებზე ადრესატად მხოლოდ კომპანიის წევრები ემატება.",
+    "en": "To and CC recipients have autocomplete, suggestions from the company and removable chips, and internal tickets only allow company members."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "პასუხის დაწერა შეიძლება გადიდებად ფანჯარაში: ფაილების გადმოთრევით, სქრინშოტის ჩასმით და მიმაგრებული ფაილის მოხსნით.",
+    "en": "Replies can be written in an expandable full-size composer with drag-and-drop attachments, pasted screenshots and removable files."
+   },
+   {
+    "type": "feature",
+    "module": "tickets",
+    "ka": "თიქეთის მიმოწერა სუფთა ქრონოლოგიად ჩანს, სადაც ადრესატების ცვლილებაც ჩანს და ორიგინალი წერილის გახსნაც შეიძლება.",
+    "en": "The ticket conversation is a clean timeline that shows recipient changes and lets you open the original email."
+   },
+   {
+    "type": "feature",
+    "module": "analytics",
+    "ka": "კომპანიებისთვის ყოველთვიური ანგარიში ელფოსტით: დიაგრამებით, თიქეთების სრული სიით და PDF დანართით.",
+    "en": "Monthly email reports for companies, with charts, a full ticket list and a PDF attachment."
+   },
+   {
+    "type": "feature",
+    "module": "dashboard",
+    "ka": "დაშბორდი განახლდა: დატვირთვის საათების რუკა, დაკლიკებადი დიაგრამები კატეგორიითა და კომპანიით, დღის მიმოხილვა და კრიტიკული თიქეთების მონიშვნა.",
+    "en": "Redesigned dashboard: peak-hours heat map, clickable category and company charts, today's snapshot, critical-ticket badge and severity filters."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "მომხმარებლის პორტალი განახლდა და მობილურზე სრულად მოსახერხებელია: დიაგრამებით, პერიოდის ფილტრებით და სტატუსითა და კომპანიით ფილტრით.",
+    "en": "The customer portal was redesigned and is fully mobile-friendly, with charts, period filters and status and company filters."
+   },
+   {
+    "type": "feature",
+    "module": "customer-portal",
+    "ka": "მომხმარებელი ხედავს და ცვლის, ვის მიუვა მისი პასუხი, თიქეთის ხელახლა გახსნისას კი ყველა მონაწილე იღებს შეტყობინებას.",
+    "en": "Customers can see and edit who receives their replies, with suggestions, and reopening a ticket notifies everyone involved."
+   },
+   {
+    "type": "feature",
+    "module": "hr",
+    "ka": "HR-ს დაემატა თანამშრომლების ხელშეკრულებები, დოკუმენტების განყოფილება და შვებულებების მართვა.",
+    "en": "HR adds employee contracts, an employee documents section and vacation management."
+   },
+   {
+    "type": "feature",
+    "module": "notifications",
+    "ka": "ფოსტის ჟურნალი სისტემის მიერ გაგზავნილი ყოველი წერილის შემოწმებაში გეხმარება, აქტივობის ჟურნალი კი მარტივად საკითხავი გახდა.",
+    "en": "A mail log page helps troubleshoot every email the system sent, and the activity log became an easy-to-read feed."
+   },
+   {
+    "type": "improvement",
+    "module": "companies",
+    "ka": "კომპანიების სიას ძიება, გვერდებად დაყოფა და მომხმარებლით ფილტრი აქვს, კომპანიის გვერდზე კი დიაგრამები პერიოდის ფილტრით ჩანს.",
+    "en": "The companies list has search, pagination and a user filter, and each company page shows charts with period filters."
+   },
+   {
+    "type": "improvement",
+    "module": "integrations",
+    "ka": "SMS გვერდს ძიება და ფილტრები, კონტაქტის არჩევა და დარჩენილი SMS ბალანსის ჩვენება დაემატა.",
+    "en": "The SMS page has search and filters, a contact picker and shows the remaining SMS balance."
+   },
+   {
+    "type": "improvement",
+    "module": "platform",
+    "ka": "ახალი ზედა პანელი ძიებითა და HR-ის მოსვლა/წასვლის ღილაკებით, პარამეტრების გვერდს კი გვერდითი მენიუ აქვს.",
+    "en": "New top bar with search and HR check-in and check-out buttons, plus a settings page with sidebar navigation."
+   }
+  ]
+ }
+]
