@@ -5,7 +5,7 @@ ka: {
   title: '{name}: მხარდაჭერა, ვიზიტები და ინვოისები ერთ სისტემაში',
   desc: 'თიქეთები, კლიენტის პორტალი, ვიზიტები, CRM, ფინანსები და HR ერთ სისტემაში, ქართულად და ინგლისურად.',
   skip: 'კონტენტზე გადასვლა', menu: 'მენიუ',
-  cta: 'დაგვიკავშირდით',
+  cta: 'მოითხოვეთ დემო',
   demo: {
     title: 'ერთი თიქეთი ორი მხრიდან', hint: 'აირჩიეთ ეტაპი და ნახეთ, რას ხედავს ამ დროს თითოეული მხარე.',
     client: 'კლიენტი ხედავს', staff: 'გუნდი ხედავს', subject: 'მეორე სართულზე Wi-Fi წყდება',
@@ -40,8 +40,8 @@ ka: {
   types: {feature:'ახალი',improvement:'გაუმჯობესება'},
   months: ['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'],
   mods: {tickets:'თიქეთები',visits:'ვიზიტები',crm:'CRM',finance:'ფინანსები',hr:'HR',dashboard:'დაშბორდი',analytics:'ანალიტიკა',companies:'კომპანიები','customer-portal':'კლიენტის პორტალი',chat:'ჩატი',files:'ფაილები',fleet:'ავტოპარკი',games:'თამაშები',calendar:'კალენდარი',notifications:'შეტყობინებები',settings:'პარამეტრები',mobile:'მობილური',integrations:'ინტეგრაციები',platform:'პლატფორმა'},
-  contactTitle: 'მოგვწერეთ და გაჩვენებთ', contactLead: 'გვითხარით, რით ხართ დაკავებული და რამდენი ადამიანი მუშაობს თქვენთან. სისტემას თქვენს მაგალითზე გაჩვენებთ.',
-  form: {name:'სახელი',company:'კომპანია',contact:'ტელეფონი ან ელფოსტა',msg:'რა გჭირდებათ?',send:'წერილის მომზადება',note:'ღილაკი გახსნის თქვენს ელფოსტას შევსებული წერილით. გაგზავნა თქვენზეა.',done:'თუ ელფოსტა არ გაიხსნა, მოგვწერეთ პირდაპირ:',subject:'მოთხოვნა საიტიდან',err:'შეავსეთ ეს ველი'},
+  contactTitle: 'ნახეთ სისტემა თქვენს მაგალითზე', contactLead: 'სახელი და ნომერი საკმარისია. დემო უფასოა და არაფერს გავალდებულებთ.',
+  form: {name:'სახელი',company:'კომპანია',contact:'ტელეფონი ან ელფოსტა',msg:'რისი მოგვარება გინდათ? (სურვილისამებრ)',send:'მოითხოვეთ დემო',note:'ღილაკი გახსნის თქვენს ელფოსტას შევსებული წერილით. გაგზავნა თქვენზეა.',done:'თუ ელფოსტა არ გაიხსნა, მოგვწერეთ პირდაპირ:',subject:'მოთხოვნა საიტიდან',err:'შეავსეთ ეს ველი'},
   phone:'ტელეფონი', email:'ელფოსტა', address:'მისამართი', addressVal:'თბილისი, ჭავჭავაძის გამზირი 37მ',
   footer:'{name} არის {company}-ის პროდუქტი.'
 },
@@ -50,7 +50,7 @@ en: {
   title: '{name}: support, visits and invoices in one system',
   desc: 'Tickets, a customer portal, field visits, CRM, finance and HR in one system, in Georgian and English.',
   skip: 'Skip to content', menu: 'Menu',
-  cta: 'Contact us',
+  cta: 'Request a demo',
   demo: {
     title: 'One ticket from both sides', hint: 'Pick a stage to see what each side is looking at.',
     client: 'The client sees', staff: 'The team sees', subject: 'Wi-Fi drops on the second floor',
@@ -85,8 +85,8 @@ en: {
   types: {feature:'New',improvement:'Improved'},
   months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
   mods: {tickets:'Tickets',visits:'Visits',crm:'CRM',finance:'Finance',hr:'HR',dashboard:'Dashboard',analytics:'Analytics',companies:'Companies','customer-portal':'Customer portal',chat:'Chat',files:'Files',fleet:'Fleet',games:'Games',calendar:'Calendar',notifications:'Notifications',settings:'Settings',mobile:'Mobile',integrations:'Integrations',platform:'Platform'},
-  contactTitle: 'Write to us and we will show you', contactLead: 'Tell us what you do and how many people work with you. We will walk you through the system using your own example.',
-  form: {name:'Name',company:'Company',contact:'Phone or e-mail',msg:'What do you need?',send:'Prepare the e-mail',note:'The button opens your e-mail app with the message filled in. You press send.',done:'If your e-mail app did not open, write to us directly:',subject:'Request from the website',err:'Fill in this field'},
+  contactTitle: 'See the system on your own example', contactLead: 'A name and a number are enough. The demo is free and commits you to nothing.',
+  form: {name:'Name',company:'Company',contact:'Phone or e-mail',msg:'What do you want to solve? (optional)',send:'Request a demo',note:'The button opens your e-mail app with the message filled in. You press send.',done:'If your e-mail app did not open, write to us directly:',subject:'Request from the website',err:'Fill in this field'},
   phone:'Phone', email:'E-mail', address:'Address', addressVal:'37M Chavchavadze Avenue, Tbilisi',
   footer:'{name} is a product of {company}.'
 }};

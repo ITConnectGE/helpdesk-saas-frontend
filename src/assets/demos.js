@@ -44,12 +44,21 @@ if (board) {
   $$('[data-tab]', board).forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
   $$('[data-col]', board).forEach(b => b.onclick = () => { const k = b.dataset.col; extra.has(k) ? extra.delete(k) : extra.add(k); b.setAttribute('aria-pressed', extra.has(k)); draw(); });
   draw();
-  // hero tiles choose modules and bring their tab forward
-  const picks = $$('.picks input'), cta = $('#pickcta');
-  const label = () => cta.textContent = picks.some(p => p.checked) ? cta.dataset.some : cta.dataset.none;
-  const sync = () => { label(); sessionStorage.setItem('want', JSON.stringify(picks.filter(p => p.checked).map(p => p.dataset.name))); };
-  picks.forEach(p => p.onchange = () => { if (p.checked && t.tabs[p.value]) { tab = p.value; draw(); } sync(); });
-  const had = JSON.parse(sessionStorage.getItem('want') || '[]'); picks.forEach(p => p.checked = had.includes(p.dataset.name)); label();
+}
+
+/* ---------- what manual work costs ---------- */
+const lo = $('#loss');
+if (lo) {
+  const plans = JSON.parse(lo.dataset.plans), [mn, cur, hrs] = JSON.parse(lo.dataset.u), I = k => $(`[name=${k}]`, lo), o = (k, v) => $(`[data-o=${k}]`, lo).textContent = v;
+  const go = () => {
+    const n = +I('n').value, m = +I('m').value, s = +I('s').value, cost = Math.round(n * s * m / 480);
+    const best = plans.map(p => ({ ...p, sum: Math.max(+lo.dataset.min, p.flat ? p.price : p.price * n) })).reduce((a, b) => b.sum < a.sum ? b : a), top = Math.max(cost, best.sum);
+    o('n', n); o('m', `${m} ${mn}`); o('s', `${money(s)} ${cur}`);
+    $('.big1', lo).textContent = `${money(cost)} ${cur}`; $('.hrs1', lo).textContent = `${money(Math.round(n * m * 21 / 60))} ${hrs}`;
+    $('.big2', lo).textContent = `${money(best.sum)} ${cur}`; $('.pn', lo).textContent = best.name;
+    $('.b1', lo).style.width = cost / top * 100 + '%'; $('.b2', lo).style.width = best.sum / top * 100 + '%';
+  };
+  $$('input', lo).forEach(x => x.oninput = go); go();
 }
 
 /* ---------- customise ---------- */
@@ -322,7 +331,7 @@ if (msg) {
     const want = JSON.parse(sessionStorage.getItem('want') || '[]'), plan = sessionStorage.getItem('plan');
     auto = [want.length && `${msg.dataset.want}: ${want.join(', ')}`, plan && `${msg.dataset.plan}: ${plan}`].filter(Boolean).join('\n'); msg.value = auto;
   };
-  fill(); $('#pickcta')?.addEventListener('click', fill); $$('.picks input').forEach(p => p.addEventListener('change', fill));
+  fill();
 }
 
 // Security page: a sign-in attempt lands on top of the activity list.

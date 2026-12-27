@@ -89,3 +89,7 @@ $$('[data-zoom]').forEach(a => a.addEventListener('click', e => {
 // Illustrations rest while off screen
 const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('run', e.isIntersecting)));
 $$('.street,.art').forEach(s => io.observe(s));
+
+// The phone bar steps aside once the form is on screen
+const mbar = $('.mbar');
+if (mbar && form) new IntersectionObserver(es => mbar.classList.toggle('off', es.at(-1).isIntersecting)).observe(form);
