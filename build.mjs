@@ -109,6 +109,18 @@ const clipsBlock = (c, root, t) => { const i = L(c);
 ${video(c, root, clips[0][0], t, clips[0][2][i])}<ol>${clips.map(([k, m, a, b], j) => `<li style="--c:${by(m).c}"><button type="button" data-clip="${k}" aria-pressed="${!j}">${ico(by(m))}<span><b>${h(a[i])}</b><small>${h(b[i])}</small></span><i></i></button></li>`).join('')}</ol></div></div></section>`; };
 const gallery = (c, root, t, ks) => { const i = L(c); return `<ul class="gal${ks.length === 1 ? ' one' : ''}">${ks.map(k => `<li><a href="${root}assets/img/${k}-${c.lang}.webp" data-zoom="${h(t.clip.close)}"><img loading="lazy" width="1600" height="${k === 'portal' ? 1000 : ['ticket', 'visits', 'invoices', 'deals', 'calendar', 'analytics'].includes(k) ? 996 : 1000}" src="${root}assets/img/${k}-${c.lang}.webp" alt="${h(caps[k][i])}"></a><p>${h(caps[k][i])}</p></li>`).join('')}</ul>`; };
 
+const code = s => `<pre tabindex="0"><code>${h(s)}</code></pre>`;
+const devBlock = (t, link) => { const d = t.dev; return `<section class="section devs" id="api"><div class="wrap"><h2>${h(d.h)}</h2><p class="sub">${h(d.p)}</p><div class="duo2"><div><h3>${h(d.hook)}</h3><p>${h(d.hookP)}</p>${code(`curl -X POST https://helpdesk.example.com/api/webhooks/v1/TOKEN \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "title": "${d.code}",
+    "description": "${d.body}"
+  }'`)}</div><div><h3>${h(d.api)}</h3><p>${h(d.apiP)}</p>${code(`curl https://helpdesk.example.com/api/v1/tickets \\
+  -H "Authorization: Bearer TOKEN" \\
+  -H "Accept: application/json"`)}</div></div>${link ? `<p class="more"><a href="${link}">${h(d.more)}</a></p>` : ''}</div></section>`; };
+const triage = (t, link) => { const d = t.tri; return `<section class="section triage" id="zabbix"><div class="wrap"><h2>${h(d.h)}</h2><p class="sub">${h(d.p)}</p><ul><li class="th" aria-hidden="true"><span>${h(d.al)}</span><span>${h(d.hist)}</span><span>${h(d.act)}</span></li>${d.rows.map(([a, b, x, k]) => `<li><b>${h(a)}</b><span>${h(b)}</span><span class="do ${k}">${h(x)}</span></li>`).join('')}</ul><p class="fine">${h(d.note)}</p>${link ? `<p class="more"><a href="${link}">${h(d.more)}</a></p>` : ''}</div></section>`; };
+const appBlock = t => `<section class="section appsec" id="app"><div class="wrap"><div><p class="dev">${h(t.app.st)}</p><h2>${h(t.app.h)}</h2><p class="sub">${h(t.app.p)}</p><ul>${t.app.f.map(x => `<li>${h(x)}</li>`).join('')}</ul><p class="fine">${h(t.app.now)}</p></div>${art('app')}</div></section>`;
+
 const homeBody = (c, root) => {
   const i = L(c), t = tr(ui, i), p = parts(c, root), M = tr(modules, i), D = { t, raw: ui, i, h, root, M, ints: tr(integrations, i) };
   const pickable = ['tickets', 'visits', 'fleet', 'finance', 'hr', 'crm', 'sms', 'chat', 'reports', 'mcp'];
@@ -119,12 +131,15 @@ const homeBody = (c, root) => {
 ${clipsBlock(c, root, t)}
 <section class="boardsec"><div class="wrap"><div class="row"><h2>${h(t.boardT)}</h2><p class="sub">${h(t.boardP)}</p></div>${boardDemo(D)}</div></section>
 <section class="logos"><div class="wrap"><h2>${h(t.logosT)}</h2><ul>${integrations.filter(x => x.top).map(x => `<li><a href="integrations/${x.k}/">${logoOf(x, root, i)}<span>${h(x.name[i])}</span></a>${x.ready ? '' : `<small>${h(t.ask)}</small>`}</li>`).join('')}</ul><p class="more"><a href="integrations/">${h(t.logosAll)}</a></p></div></section>
+${triage(t, 'integrations/zabbix/')}
+${devBlock(t, 'integrations/api/')}
 <section class="section" id="modules"><div class="wrap"><h2>${h(t.modT)}</h2><p class="sub">${h(t.modP)}</p>
 <div class="tiles">${['tickets', 'finance', 'visits', 'fleet', 'hr', 'crm', 'sms', 'reports', 'act', 'mcp'].map(k => { const m = M[modules.indexOf(by(k))]; return `<a class="tile t-${k}" style="--c:${m.c}" href="modules/${k}/">${ico(m)}<h3>${h(m.name)}</h3><p>${h(m.h)}</p></a>`; }).join('')}</div>
 <p class="more"><a href="modules/">${h(t.modAll)}</a></p></div></section>
 <section class="section tint" style="--m:${by('fleet').c}"><div class="wrap"><h2>${h(t.spot)}</h2><p class="sub">${h(t.fleet.hint)}</p>${demos.fleet(D)}<p class="more"><a href="modules/fleet/">${h(by('fleet').name[i])}: ${h(t.more)}</a></p></div></section>
 ${customBlock(D)}
 ${p.portals}
+${appBlock(t)}
 <section class="section teaser"><div class="wrap"><h2>${h(t.hist.teaser)}</h2><p class="sub">${h(t.hist.p.replace('{n}', total.toLocaleString('en-US').replace(/,/g, '\u00a0')))}</p>${histChart(c, t, 'history/')}<p class="more"><a href="history/">${h(t.hist.more)}</a></p></div></section>
 ${p.updates}
 ${p.contact}`;
@@ -172,7 +187,7 @@ const intBody = (c, root, k) => {
   return `<div style="--m:${m.c}"><section class="section lead-s ih"><div class="wrap"><p class="crumb"><a href="../">${h(I.h)}</a></p><div class="lg big">${logoOf(x, root, i)}</div><h1>${h(x.name[i])}</h1><p class="lead">${h(x.p[i])}</p>
 <dl class="facts"><div><dt>${h(I.state)}</dt><dd><span class="${x.ready ? 'ok' : 'ask'}">${h(x.ready ? t.ready : t.ask)}</span></dd></div><div><dt>${h(I.cat)}</dt><dd>${h(cats.find(q => q[0] === x.cat)[1][i])}</dd></div><div><dt>${h(I.mod)}</dt><dd><a href="../../modules/${x.m}/">${h(m.name[i])}</a></dd></div></dl></div></section>
 <section class="idet"><div class="wrap two"><div><h2>${h(I.does)}</h2><ul class="ticks">${x.does.map(d => `<li>${h(d[i])}</li>`).join('')}</ul></div><div><h2>${h(x.ready ? I.how : I.how0)}</h2><ol class="how2">${x.steps.map(d => `<li>${h(d[i])}</li>`).join('')}</ol>${x.note ? `<p class="fine">${h(x.note[i])}</p>` : ''}</div></div></section>
-${x.hook ? `<section class="section tint"><div class="wrap"><h2>${h(t.hook.t)}</h2>${hookDemo({ t, h, src: x.name[i] })}<p class="fine">${h(t.demoNote)}</p></div></section>` : ''}
+${x.triage ? triage(t) : ''}${x.k === 'api' ? devBlock(t) : ''}${x.hook ? `<section class="section tint"><div class="wrap"><h2>${h(t.hook.t)}</h2>${hookDemo({ t, h, src: x.name[i] })}<p class="fine">${h(t.demoNote)}</p></div></section>` : ''}
 ${more.length ? `<section class="section"><div class="wrap"><h2>${h(I.more)}</h2><ul class="ints">${more.map(q => card(q, root, i, t, '../')).join('')}</ul></div></section>` : ''}</div>${band(t, '../../', x.name[i])}`;
 };
 
