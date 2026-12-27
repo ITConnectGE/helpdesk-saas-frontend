@@ -2,8 +2,10 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { content } from './src/content.mjs';
 import { ui } from './src/ui.mjs';
-import { modules, integrations, plans } from './src/modules.mjs';
-import { demos, boardDemo } from './src/demos.mjs';
+import { modules, plans, addons, billing } from './src/modules.mjs';
+import { integrations, cats } from './src/integrations.mjs';
+import { phases, months, total } from './src/history.mjs';
+import { demos, boardDemo, hookDemo } from './src/demos.mjs';
 const site = JSON.parse(readFileSync('site.config.json', 'utf8'));
 const updates = JSON.parse(readFileSync('src/updates.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -107,7 +109,7 @@ const homeBody = (c, root) => {
 <fieldset class="picks"><legend class="vh">${h(t.price.need)}</legend>${pickable.map(k => { const m = M[modules.indexOf(by(k))]; return `<label style="--c:${m.c}"><input type="checkbox" value="${k}" data-name="${h(m.name)}">${ico(m)}<span>${h(m.name)}</span></label>`; }).join('')}</fieldset>
 <p class="acts"><a class="btn" id="pickcta" href="#contact" data-some="${h(t.pickCta)}" data-none="${h(t.pickNone)}">${h(t.pickNone)}</a></p></div></section>
 <section class="boardsec"><div class="wrap"><div class="row"><h2>${h(t.boardT)}</h2><p class="sub">${h(t.boardP)}</p></div>${boardDemo(D)}</div></section>
-<section class="logos"><div class="wrap"><h2>${h(t.logosT)}</h2><ul>${integrations.filter(x => x.logo).map(x => `<li><a href="modules/${x.m}/">${logoOf(x, root, i)}<span>${h(x.name[i])}</span></a>${x.ready ? '' : `<small>${h(t.ask)}</small>`}</li>`).join('')}</ul><p class="more"><a href="integrations/">${h(t.logosAll)}</a></p></div></section>
+<section class="logos"><div class="wrap"><h2>${h(t.logosT)}</h2><ul>${integrations.filter(x => x.top).map(x => `<li><a href="integrations/${x.k}/">${logoOf(x, root, i)}<span>${h(x.name[i])}</span></a>${x.ready ? '' : `<small>${h(t.ask)}</small>`}</li>`).join('')}</ul><p class="more"><a href="integrations/">${h(t.logosAll)}</a></p></div></section>
 <section class="section" id="modules"><div class="wrap"><h2>${h(t.modT)}</h2><p class="sub">${h(t.modP)}</p>
 <div class="tiles">${['tickets', 'finance', 'visits', 'fleet', 'hr', 'crm', 'sms', 'reports', 'act', 'mcp'].map(k => { const m = M[modules.indexOf(by(k))]; return `<a class="tile t-${k}" style="--c:${m.c}" href="modules/${k}/">${ico(m)}<h3>${h(m.name)}</h3><p>${h(m.h)}</p></a>`; }).join('')}</div>
 <p class="more"><a href="modules/">${h(t.modAll)}</a></p></div></section>
@@ -115,6 +117,7 @@ const homeBody = (c, root) => {
 ${customBlock(D)}
 ${p.screens}
 ${p.portals}
+<section class="section teaser"><div class="wrap"><h2>${h(t.hist.teaser)}</h2><p class="sub">${h(t.hist.p.replace('{n}', total.toLocaleString('en-US').replace(/,/g, '\u00a0')))}</p>${histChart(c, t, 'history/')}<p class="more"><a href="history/">${h(t.hist.more)}</a></p></div></section>
 ${p.updates}
 ${p.contact}`;
 };
@@ -139,29 +142,59 @@ const moduleBody = (c, root, k) => {
 ${demo ? `<section class="${m.demo === 'sides' ? 'sidesec' : 'section tint'}">${demo}</section>` : ''}
 <section class="section"><div class="wrap"><h2>${h(t.what)}</h2><dl class="feats">${m.f.map(([a, b]) => `<div><dt>${h(a)}</dt><dd>${h(b)}</dd></div>`).join('')}</dl>${related.length ? `<p class="rel">${related.map(r => { const q = M[modules.indexOf(by(r))]; return `<a href="../${r}/" style="--c:${q.c}">${ico(q)}${h(q.name)}</a>`; }).join('')}</p>` : ''}</div></section>
 ${m.shot ? `<section class="shotsec"><div class="wrap"><h2>${h(t.shotT)}</h2><div class="shot"><a href="${root}assets/img/${m.shot}-${c.lang}.webp"><img loading="lazy" width="1600" height="${m.shot === 'portal' ? 1000 : 996}" src="${root}assets/img/${m.shot}-${c.lang}.webp" alt="${h(m.name)}"></a></div></div></section>` : ''}
-${ints.length ? `<section class="section intsec"><div class="wrap"><h2>${h(t.intT)}</h2><ul class="intl">${ints.map(x => `<li><div class="lg">${logoOf(x, root, i)}</div><p><b>${h(x.name[i])}</b>${h(x.p[i])}${x.ready ? '' : ` <mark>${h(t.ask)}</mark>`}</p></li>`).join('')}</ul></div></section>` : ''}
+${ints.length ? `<section class="section intsec"><div class="wrap"><h2>${h(t.intT)}</h2><ul class="intl">${ints.map(x => `<li><div class="lg">${logoOf(x, root, i)}</div><p><a href="../../integrations/${x.k}/"><b>${h(x.name[i])}</b></a>${h(x.p[i])}${x.ready ? '' : ` <mark>${h(t.ask)}</mark>`}</p></li>`).join('')}</ul></div></section>` : ''}
 <section class="extra"><div class="wrap"><div><h2>${h(t.xT)}</h2><p class="sub">${h(t.xP)}</p><p class="more"><a href="../../#contact" data-one="${h(m.name)}">${h(t.xCta)}</a></p></div><ul>${m.x.map(x => `<li>${h(x)}</li>`).join('')}</ul></div></section></div>
 <a class="nextm" style="--c:${nx.c}" href="../${nx.k}/"><span class="wrap"><small>${h(t.next)}</small><b>${h(nx.name)}</b><span>${h(nx.h)}</span></span></a>`;
 };
 
+const card = (x, root, i, t, href) => `<li data-cat="${x.cat}" data-find="${h([...x.name, ...x.p, ...by(x.m).name, ...cats.find(q => q[0] === x.cat)[1]].join(' ').toLowerCase())}"><a href="${href}${x.k}/"><div class="lg">${logoOf(x, root, i)}</div><h3>${h(x.name[i])}</h3><p>${h(x.p[i])}</p>${x.ready ? '' : `<mark>${h(t.ask)}</mark>`}</a></li>`;
+
 const intsBody = (c, root) => {
-  const i = L(c), t = tr(ui, i);
-  return `<section class="section lead-s"><div class="wrap"><h1>${h(t.ints.h)}</h1><p class="lead">${h(t.ints.p)}</p>
-<ul class="ints">${integrations.map(x => `<li><div class="lg">${logoOf(x, root, i)}</div><h2>${h(x.name[i])}</h2><p>${h(x.p[i])}</p><p class="st"><span class="${x.ready ? 'ok' : 'ask'}">${h(x.ready ? t.ready : t.ask)}</span><a href="../modules/${x.m}/">${h(by(x.m).name[i])}</a></p></li>`).join('')}</ul><p class="fine">${h(t.ints.note)}</p></div></section>
-<section class="extra" style="--m:var(--navy)"><div class="wrap"><div><h2>${h(t.ints.miss)}</h2></div><div><p>${h(t.ints.missP)}</p><p class="more"><a href="../#contact">${h(t.xCta)}</a></p></div></div></section>`;
+  const i = L(c), t = tr(ui, i), I = t.ints;
+  return `<section class="section lead-s"><div class="wrap"><h1>${h(I.h)}</h1><p class="lead">${h(I.p)}</p>
+<div class="find"><label><span class="vh">${h(I.findL)}</span><input type="search" id="find" placeholder="${h(I.find)}" autocomplete="off"></label><p id="found" role="status" data-w="${h(I.count)}">${integrations.length} ${h(I.count)}</p></div>
+<div class="cat"><div class="cats" role="group" aria-label="${h(I.cat)}"><button type="button" data-c="" aria-pressed="true">${h(I.all)} <small>${integrations.length}</small></button>${cats.map(([k, n]) => `<button type="button" data-c="${k}" aria-pressed="false">${h(n[i])} <small>${integrations.filter(x => x.cat === k).length}</small></button>`).join('')}</div>
+<div>${cats.map(([k, n]) => `<section class="cg" data-g="${k}"><h2>${h(n[i])}</h2><ul class="ints">${integrations.filter(x => x.cat === k).map(x => card(x, root, i, t, '')).join('')}</ul></section>`).join('')}<p id="nofind" hidden>${h(I.none)} <a href="../#contact">${h(t.xCta)}</a></p><p class="fine">${h(I.note)}</p></div></div></div></section>
+<section class="extra" style="--m:var(--navy)"><div class="wrap"><div><h2>${h(I.miss)}</h2></div><div><p>${h(I.missP)}</p><p class="more"><a href="../#contact">${h(t.xCta)}</a></p></div></div></section>`;
+};
+
+const intBody = (c, root, k) => {
+  const i = L(c), t = tr(ui, i), I = t.ints, x = integrations.find(q => q.k === k), m = by(x.m), more = integrations.filter(q => q.cat === x.cat && q.k !== k).slice(0, 3);
+  return `<div style="--m:${m.c}"><section class="section lead-s ih"><div class="wrap"><p class="crumb"><a href="../">${h(I.h)}</a></p><div class="lg big">${logoOf(x, root, i)}</div><h1>${h(x.name[i])}</h1><p class="lead">${h(x.p[i])}</p>
+<dl class="facts"><div><dt>${h(I.state)}</dt><dd><span class="${x.ready ? 'ok' : 'ask'}">${h(x.ready ? t.ready : t.ask)}</span></dd></div><div><dt>${h(I.cat)}</dt><dd>${h(cats.find(q => q[0] === x.cat)[1][i])}</dd></div><div><dt>${h(I.mod)}</dt><dd><a href="../../modules/${x.m}/">${h(m.name[i])}</a></dd></div></dl></div></section>
+<section class="idet"><div class="wrap two"><div><h2>${h(I.does)}</h2><ul class="ticks">${x.does.map(d => `<li>${h(d[i])}</li>`).join('')}</ul></div><div><h2>${h(x.ready ? I.how : I.how0)}</h2><ol class="how2">${x.steps.map(d => `<li>${h(d[i])}</li>`).join('')}</ol>${x.note ? `<p class="fine">${h(x.note[i])}</p>` : ''}</div></div></section>
+${x.hook ? `<section class="section tint"><div class="wrap"><h2>${h(t.hook.t)}</h2>${hookDemo({ t, h, src: x.name[i] })}<p class="fine">${h(t.demoNote)}</p></div></section>` : ''}
+${more.length ? `<section class="section"><div class="wrap"><h2>${h(I.more)}</h2><ul class="ints">${more.map(q => card(q, root, i, t, '../')).join('')}</ul></div></section>` : ''}</div>${band(t, '../../', x.name[i])}`;
 };
 
 const priceBody = (c, root) => {
-  const i = L(c), t = tr(ui, i), P = t.price, M = tr(modules, i).filter(m => !m.sub), free = ['docs', 'games'];
-  const always = m => m.core || free.includes(m.k), n = x => x.toLocaleString('en-US').replace(/,/g, '\u00a0');
-  const json = { ppl: P.ppl, extra: P.extra, none: P.none, plans: plans.map(p => ({ name: p.name, users: p.users, inc: p.inc })) };
+  const i = L(c), t = tr(ui, i), P = t.price, M = tr(modules, i), n = x => x.toLocaleString('en-US').replace(/,/g, '\u00a0');
+  const J = { ...Object.fromEntries(['ppl', 'car', 'plus', 'none', 'carx', 'mon', 'per', 'flat'].map(k => [k, P[k]])), plans: plans.map(({ name, price, flat, inc }) => ({ name, price, flat, inc })), addons, billing };
+  const fixed = m => !(m.k in addons), shown = M.filter(m => !m.sub);
   return `<section class="section lead-s"><div class="wrap"><h1>${h(P.h)}</h1><p class="lead">${h(P.p)}</p>
-<div id="pricer"><script type="application/json">${JSON.stringify(json).replace(/</g, '\\u003c')}</script>
-<div><label class="usr"><span>${h(P.users)}</span><b class="n"></b><input type="range" min="1" max="60" value="8"></label></div>
-<fieldset class="opts"><legend>${h(P.need)}</legend>${M.filter(m => !always(m)).map(m => `<label style="--c:${m.c}"><input type="checkbox" value="${m.k}" data-name="${h(m.name)}"><span>${h(m.name)}</span></label>`).join('')}</fieldset>
-<p class="res" aria-live="polite">${h(P.fit)}: <b></b> <span></span></p></div>
-<div class="plans">${plans.map(p => `<article class="plan"><h2>${p.name}</h2><p>${h(p.p[i])}</p><p class="pr">${site.showPrices ? `<b>${p.price}</b> ${h(P.mon)}` : h(P.onreq)}</p><ul><li>${p.users ? (i ? `${P.up} ${p.users} ${P.usersL}` : `${p.users}-${P.up} ${P.usersL}`) : `${P.unl} ${P.usersL}`}</li><li>${p.tickets ? `${n(p.tickets)} ${P.tick}` : `${P.unl} ${P.tick}`}</li><li>${p.gb} ${P.stor}</li></ul><a class="btn" href="../#contact" data-plan="${p.name}">${h(P.cta)}</a></article>`).join('')}</div>
-<h2 class="cmpT">${h(P.cmp)}</h2><div class="scroll" tabindex="0"><table class="cmp"><thead><tr><th scope="col">${h(P.module)}</th>${plans.map(p => `<th scope="col">${p.name}</th>`).join('')}</tr></thead><tbody>${M.map(m => `<tr><th scope="row"><a href="../modules/${m.k}/">${h(m.name)}</a></th>${plans.map(p => always(m) || p.inc.includes(m.k) ? `<td class="y">${h(P.incl)}</td>` : `<td>${h(m.k === 'fleet' ? t.arr : P.add)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="fine">${h(P.custom)}</p></div></section>${band(t, '../')}`;
+<fieldset class="seg term"><legend class="vh">${h(P.yr)}</legend>${['yr', 'mo'].map((k, j) => `<label><input type="radio" name="term" value="${k}"${j ? '' : ' checked'}><span>${h(P[k])}</span></label>`).join('')}</fieldset>
+<div class="plans">${plans.map(p => `<article class="plan"><h2>${p.name}</h2><p>${h(p.p[i])}</p><p class="pr"><b data-price="${p.price}">${n(p.price)}</b> <span>${h(p.flat ? P.flat : P.per)}</span></p><ul class="ticks">${shown.filter(m => p.flat ? m.k in addons : p.k === 'start' ? ['tickets', 'chat', 'calendar', 'reports', 'files', 'docs', 'mcp'].includes(m.k) : p.inc.includes(m.k) && !plans[plans.indexOf(p) - 1].inc.includes(m.k)).map(m => `<li>${h(m.name)}</li>`).join('')}</ul><a class="btn" href="../#contact" data-plan="${p.name}">${h(P.cta)}</a></article>`).join('')}</div><p class="fine">${h(P.fine)}</p>
+<h2 class="cmpT">${h(P.calc)}</h2><div id="pricer"><script type="application/json">${JSON.stringify(J).replace(/</g, '\\u003c')}</script><div class="pin">
+<label class="usr"><span>${h(P.users)}</span><b class="n"></b><input type="range" name="users" min="1" max="60" value="10"></label>
+<fieldset class="opts"><legend>${h(P.need)}</legend>${M.filter(m => m.k in addons).map(m => `<label style="--c:${m.c}"><input type="checkbox" value="${m.k}" data-name="${h(m.name)}"${['visits', 'crm'].includes(m.k) ? ' checked' : ''}><span>${h(m.name)}</span></label>`).join('')}</fieldset>
+<label class="usr cars" hidden><span>${h(P.cars)}</span><b class="cn"></b><input type="range" name="cars" min="1" max="60" value="8"></label></div>
+<div class="res" aria-live="polite"><p>${h(P.fit)}</p><b class="rn"></b><p class="rt"></p><p class="rx"></p><p class="rp">${h(P.person)}: <span></span></p><ol class="bars4"></ol></div></div>
+<h2 class="cmpT">${h(P.modT)}</h2><p class="sub">${h(P.modP)}</p><ul class="adds">${M.filter(m => m.k in addons).sort((a, b) => addons[b.k] - addons[a.k]).map(m => `<li style="--c:${m.c}"><a href="../modules/${m.k}/">${ico(m)}<span>${h(m.name)}</span></a><p><b data-price="${addons[m.k]}">${addons[m.k]}</b> ${h(m.k === 'fleet' ? P.flat : P.per)}</p>${m.k === 'fleet' ? `<small>${h(P.fleetN)}. ${h(P.gpsN)}.</small>` : m.k === 'sms' ? `<small>${h(P.smsN)}.</small>` : ''}</li>`).join('')}</ul>
+<h2 class="cmpT">${h(P.cmp)}</h2><div class="scroll" tabindex="0"><table class="cmp"><thead><tr><th scope="col">${h(P.module)}</th>${plans.map(p => `<th scope="col">${p.name}</th>`).join('')}</tr></thead><tbody>${M.map(m => { const q = m.sub || m.k; return `<tr><th scope="row"><a href="../modules/${m.k}/">${h(m.name)}</a></th>${plans.map(p => fixed({ k: q }) || p.inc.includes(q) ? `<td class="y">${h(P.incl)}</td>` : `<td>+${addons[q]}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div><p class="fine">${h(P.custom)}</p></div></section>${band(t, '../')}`;
+};
+
+const day = (c, d) => { const [y, m, n] = d.split('-').map(Number), w = c.months[m - 1]; return c.lang === 'ka' ? `${n} ${w}, ${y}` : `${n} ${w} ${y}`; };
+const histChart = (c, t, link) => {
+  const all = []; for (let y = 2024, m = 3; y < 2027; m === 12 ? (y++, m = 1) : m++) all.push(`${y}-${String(m).padStart(2, '0')}`);
+  const max = Math.max(...Object.values(months)), has = new Set(phases.flatMap(p => p.e.map(e => e[0].slice(0, 7))));
+  return `<div class="hchart" role="group" aria-label="${h(t.hist.chart)}">${all.map(k => { const v = months[k] || 0, tip = `${monthName(c, k)}: ${v} ${t.hist.ch}`; return `<${has.has(k) ? `a href="${link}#m-${k}"` : 'span'} class="hb" title="${h(tip)}" aria-label="${h(tip)}"><i style="height:${v ? Math.max(3, v / max * 100) : 0}%"></i>${k.endsWith('-01') || k === '2024-03' ? `<b>${k.slice(0, 4)}</b>` : ''}</${has.has(k) ? 'a' : 'span'}>`; }).join('')}</div>`;
+};
+const histBody = (c, root) => {
+  const i = L(c), t = tr(ui, i), seen = new Set(), n = total.toLocaleString('en-US').replace(/,/g, '\u00a0');
+  return `<section class="section lead-s"><div class="wrap"><h1>${h(t.hist.h)}</h1><p class="lead">${h(t.hist.p.replace('{n}', n))}</p>
+<h2 class="hct">${h(t.hist.chart)}</h2><p class="fine">${h(t.hist.hint)}</p>${histChart(c, t, '')}
+<div class="hist">${phases.map(p => `<section><header><b>${p.y}</b><h2>${h(p.h[i])}</h2></header><ol>${p.e.map(([d, k, a, b]) => { const m = k && by(k), mk = d.slice(0, 7), id = seen.has(mk) ? '' : ` id="m-${mk}"`; seen.add(mk); return `<li${id} style="--c:${m ? m.c : '#1c3252'}"><time datetime="${d}">${day(c, d)}</time><div><h3>${h(a[i])}</h3><p>${h(b[i])}</p>${m ? `<a href="../modules/${k}/">${ico(m)}${h(m.name[i])}</a>` : ''}</div></li>`; }).join('')}</ol></section>`).join('')}</div>
+<p class="more"><a href="../updates/">${h(t.hist.upd)}</a></p></div></section>${band(t, '../')}`;
 };
 
 const platBody = (c, root) => { const t = tr(ui, L(c)); return `<section class="section lead-s plat"><div class="wrap"><h1>${h(t.plat.h)}</h1><p class="lead">${h(t.plat.p)}</p></div></section>${parts(c, root).support}${band(t, '../')}`; };
@@ -188,8 +221,10 @@ for (const c of Object.values(content)) {
   put('modules/', `${t.mods.h}: {name}`, t.mods.p, modulesBody);
   for (const m of modules) put(`modules/${m.k}/`, `${m.name[i]}: {name}`, m.p[i], (c, r) => moduleBody(c, r, m.k));
   put('integrations/', `${t.ints.h}: {name}`, t.ints.p, intsBody);
+  for (const x of integrations) put(`integrations/${x.k}/`, `${x.name[i]}: {name}`, x.p[i], (c, r) => intBody(c, r, x.k));
   put('pricing/', `${t.price.h}: {name}`, t.price.p, priceBody);
   put('platform/', `${t.plat.h}: {name}`, t.plat.p, platBody);
+  put('history/', `${t.hist.h}: {name}`, t.hist.p.replace('{n}', total), histBody);
   put('updates/', `${c.updatesPage}: {name}`, c.updatesLead, updatesBody);
 }
 console.log('built', site.name, count, 'pages');

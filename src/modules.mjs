@@ -8,7 +8,7 @@ const icon = {
   games:'M6 9h12a4 4 0 0 1 0 8c-2 0-2-2-4-2h-4c-2 0-2 2-4 2a4 4 0 0 1 0-8zM8 12v2M7 13h2M16 13h.01'
 };
 export const modules = [
-{ k:'tickets', c:'#1a6cad', shot:'ticket', demo:'sides', int:['mailgun','brevo','outlook','api'], core:1,
+{ k:'tickets', c:'#1a6cad', shot:'ticket', demo:'sides', int:['mailgun','zabbix','grafana','brevo','api'], core:1,
   name:['თიქეთები','Tickets'], h:['ყველა მოთხოვნა ერთ სიაში, არცერთი დაკარგული','Every request in one list, none of them lost'],
   p:['წერილი, პორტალი, API ან ვებჰუკი: მოთხოვნა თიქეთად იქცევა და ერთ საუბარში გრძელდება.','E-mail, portal, API or webhook: each request becomes a ticket and continues as one conversation.'],
   f:[[['წერილიდან თიქეთი','E-mail to ticket'],['კლიენტის პასუხი სწორ თიქეთზე ხვდება, Outlook-სა და Gmail-ში კი მიმოწერა ერთად რჩება.','Client replies land on the right ticket, and the thread stays together in Outlook and Gmail.']],
@@ -42,7 +42,7 @@ export const modules = [
      [['მანქანის საქაღალდე','Vehicle file'],['ფოტოები, დოკუმენტები და ისტორია VIN კოდით, ნომრის შეცვლის შემდეგაც.','Photos, documents and history kept by VIN, even after a plate change.']],
      [['GPS და ვიზიტები','GPS against visits'],['შეადარეთ, სად იყო მანქანა და სად იყო დაგეგმილი ვიზიტი.','Compare where the car was with where the visit was planned.']]],
   x:[['სხვა GPS პროვაიდერის დაკავშირება','Connecting another GPS provider'],['სერვისის წესები გარბენით ან თარიღით','Service rules by mileage or date'],['ვინ რომელ მანქანას ხედავს','Who can see which vehicle']] },
-{ k:'finance', c:'#3f6b0c', shot:'invoices', demo:'finance', int:['rs','bog','tbc'],
+{ k:'finance', c:'#3f6b0c', shot:'invoices', demo:'finance', int:['rs','bog','ipay','tbc','nbg'],
   name:['ფინანსები','Finance'], h:['ინვოისი, ანგარიშ-ფაქტურა და ჩარიცხვა ერთმანეთს ებმის','Invoices, VAT invoices and bank transfers, linked'],
   p:['ჩარიცხვა თავად პოულობს თავის ინვოისს, ანგარიშ-ფაქტურები rs.ge-დან მოდის, თქვენ კი ხედავთ, ვის რა აქვს გადასახდელი.','Transfers find their own invoice, VAT invoices come from rs.ge, and you see who owes what.'],
   f:[[['ინვოისები','Invoices'],['ეტაპობრივი ფორმა, საკუთარი დიზაინი, გაგზავნა ელფოსტით და SMS-ით, ნაწილობრივი გადახდა და ავანსი.','A step-by-step form, your own design, sending by e-mail and SMS, part payments and advances.']],
@@ -145,7 +145,7 @@ export const modules = [
      [['კვალი ისტორიაში','A trace in the history'],['CRM-ის ისტორიაში ჩანს, რა შეიცვალა Claude-ით და ვისი ანგარიშიდან.','The CRM history shows what was changed through Claude and from whose account.']],
      [['კლიენტებისთვისაც','For clients too'],['კლიენტს შეუძლია თავისი თიქეთები და ინვოისები Claude-იდან ნახოს.','Clients can look at their own tickets and invoices from Claude.']]],
   x:[['ახალი მოქმედება თქვენი პროცესისთვის','A new action for your process'],['თქვენი სხვა სისტემის დაკავშირება MCP-ით','Connecting another of your systems through MCP'],['მზა მოთხოვნები გუნდისთვის','Ready-made prompts for your team']] },
-{ k:'files', c:'#4338ca', int:[], core:1,
+{ k:'files', c:'#4338ca', int:['s3'], core:1,
   name:['ფაილები','Files'], h:['ყველა ფაილი ერთ ადგილას','All files in one place'],
   p:['თიქეთის დანართი, ხელშეკრულება, ინვოისის PDF და მანქანის ფოტო ერთი ძებნით იპოვება.','Ticket attachments, contracts, invoice PDFs and car photos, found with one search.'],
   f:[[['საქაღალდეები და თეგები','Folders and tags'],['ფაილები თავად ლაგდება კომპანიისა და მოდულის მიხედვით.','Files sort themselves by company and module.']],
@@ -160,7 +160,7 @@ export const modules = [
      [['ვერსიები','Versions'],['ჩანს, რა შეიცვალა და როდის.','See what changed and when.']],
      [['წვდომა','Access'],['ვინ კითხულობს და ვინ ასწორებს.','Who reads and who edits.']]],
   x:[['დოკუმენტის შაბლონები','Document templates'],['კატეგორიები დეპარტამენტებით','Categories by department'],['წვდომა როლის მიხედვით','Access by role']] },
-{ k:'ai', c:'#6d28d9', int:['claude'],
+{ k:'ai', c:'#6d28d9', int:['claude','gemini'],
   name:['AI ასისტენტი','AI assistant'], h:['ჰკითხეთ თქვენს მონაცემებს','Ask your own data'],
   p:['„რომელ კლიენტს აქვს ვადაგადაცილებული ინვოისი?“ ჰკითხეთ ჩატის ფანჯრიდან და მიიღეთ პასუხი.','“Which clients have an overdue invoice?” Ask from a chat window and get the answer.'],
   f:[[['ჩატის ფანჯარა','Chat window'],['კითხვა ჩვეულებრივი ენით, ნებისმიერი გვერდიდან.','Plain-language questions from any page.']],
@@ -177,25 +177,13 @@ export const modules = [
 ];
 modules.forEach(m => m.icon = icon[m.k].replace(/(\.\d)00/g, '$1'));
 
-// ready: works today. ready:0 = connected on request.
-export const integrations = [
-  { k:'rs', logo:'rs.png', name:['rs.ge','rs.ge'], ready:1, m:'finance', p:['ანგარიშ-ფაქტურები სტატუსებით, კორექტირებებით და ისტორიით. ზედნადებების იმპორტი.','VAT invoices with statuses, corrections and history. Waybill import.'] },
-  { k:'bog', logo:'bog.svg', name:['საქართველოს ბანკი','Bank of Georgia'], ready:1, m:'finance', p:['ჩარიცხვების ავტომატური მიღება და მიბმა, ინვოისის ბარათით გადახდა.','Incoming transfers fetched and matched automatically, and card payment of invoices.'] },
-  { k:'tbc', logo:'tbc.png', name:['TBC ბანკი','TBC Bank'], ready:0, m:'finance', p:['დაკავშირება თქვენი ანგარიშისთვის, შეთანხმებით.','Connected for your account by arrangement.'] },
-  { k:'smsoffice', logo:'smsoffice.png', name:['smsoffice.ge','smsoffice.ge'], ready:1, m:'sms', p:['SMS-ის გაგზავნა, ბალანსი და მიწოდების სტატუსი.','SMS sending, balance and delivery status.'] },
-  { k:'arcomm', logo:'arcomm.png', name:['arcomm.ge','arcomm.ge'], ready:1, m:'sms', p:['SMS-ის გაგზავნა თქვენი ანგარიშით. პროვაიდერს პარამეტრებში ირჩევთ.','SMS sending through your account. You choose the provider in settings.'] },
-  { k:'gps', logo:'gpscontrol.svg', name:['Casatrade GPS','Casatrade GPS'], ready:1, m:'fleet', p:['GPSControl: მანქანების მდებარეობა, მგზავრობები, საწვავი და გაფრთხილებები.','GPSControl: vehicle positions, trips, fuel and alerts.'] },
-  { k:'gmaps', logo:'gmaps.svg', name:['Google Maps','Google Maps'], ready:1, m:'visits', p:['ვიზიტების მარშრუტი, გზის დრო საცობებით და ნავიგაცია. გზის ზუსტი დრო თქვენი Google-ის გასაღებით მოდის.','Visit routes, drive times in traffic and navigation. Exact drive times use your own Google key.'] },
-  { k:'mailgun', logo:'mailgun.svg', name:['Mailgun','Mailgun'], ready:1, m:'tickets', p:['წერილების გაგზავნა და მიღება: შემოსული წერილი თიქეთად იქცევა.','Sending and receiving e-mail: an incoming message becomes a ticket.'] },
-  { k:'brevo', logo:'brevo.svg', name:['Brevo','Brevo'], ready:0, m:'tickets', p:['წერილების გაგზავნა Brevo-ს ანგარიშით, შეთანხმებით.','Sending e-mail through your Brevo account, by arrangement.'] },
-  { k:'outlook', name:['Microsoft Outlook','Microsoft Outlook'], ready:1, m:'crm', p:['დაგეგმილი ზარები კალენდარში, შესვლა Microsoft-ის ანგარიშით.','Planned calls in your calendar, and sign-in with Microsoft.'] },
-  { k:'claude', logo:'claude.svg', name:['Claude (MCP)','Claude (MCP)'], ready:1, m:'mcp', p:['თიქეთები, CRM, ფინანსები და HR Claude-იდან.','Tickets, CRM, finance and HR from Claude.'] },
-  { k:'api', name:['REST API და ვებჰუკები','REST API and webhooks'], ready:1, m:'tickets', p:['დააკავშირეთ საკუთარი სისტემა ან მონიტორინგი.','Connect your own system or monitoring.'] }
-];
-
-// Limits mirror the plans in Manage. Fill in "price" (GEL a month), then set "showPrices" to true in site.config.json.
+// GEL without VAT, billed yearly. Paying monthly costs "monthly" times more. flat = one price for the whole company.
 export const plans = [
-  { k:'starter', name:'Starter', users:5, gb:5, tickets:100, price:0, inc:[], p:['პატარა გუნდისთვის, რომელიც ახლა იწყებს.','For a small team getting started.'] },
-  { k:'professional', name:'Professional', users:25, gb:50, tickets:1000, price:0, inc:['hr','chat','calendar'], p:['მზარდი გუნდისთვის, რომელსაც მეტი სჭირდება.','For a growing team that needs more.'] },
-  { k:'enterprise', name:'Enterprise', users:0, gb:500, tickets:0, price:0, inc:['hr','chat','calendar','finance','crm','visits','ai','sms'], p:['ყველა მოდული, შეუზღუდავი გუნდი.','Every module, unlimited team.'] }
+  { k:'start', name:'Start', price:19, inc:['chat','calendar'], p:['მხარდაჭერა და კლიენტის პორტალი ერთ ადგილას.','Support and a client portal in one place.'] },
+  { k:'business', name:'Business', price:39, inc:['chat','calendar','visits','crm','hr','sms'], p:['გუნდისთვის, რომელიც გადის, ყიდის და იზრდება.','For a team that travels, sells and grows.'] },
+  { k:'full', name:'Full', price:59, inc:['chat','calendar','visits','crm','hr','sms','finance','fleet','ai'], p:['ფინანსები, Fleet და AI ერთად.','Finance, Fleet and AI included.'] },
+  { k:'unlimited', name:'Unlimited', price:1490, flat:1, inc:['chat','calendar','visits','crm','hr','sms','finance','fleet','ai'], p:['ერთი ფასი მთელ კომპანიაზე, რამდენი კაციც არ უნდა იყოთ.','One price for the whole company, however many you are.'] }
 ];
+// per employee; fleet is per company, for the first "cars" vehicles
+export const addons = { finance:15, visits:8, crm:8, hr:8, ai:5, sms:3, fleet:99 };
+export const billing = { min:99, monthly:1.2, cars:10, car:5 };

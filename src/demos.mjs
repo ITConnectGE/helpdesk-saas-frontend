@@ -51,3 +51,6 @@ export const demos = {
   mcp: ({ t, h }) => { const m = t.mcp; return `<div id="mcpd" class="demo">${J(m)}<fieldset class="seg"><legend>${h(m.as)}</legend>${radios(h, 'role', m.roles.map((r, i) => [String(i), r]))}</fieldset><div class="two"><div><h3>${h(m.ask)}</h3><div class="qs">${m.qs.map(q => `<button type="button" aria-pressed="false">${h(q.q)}</button>`).join('')}</div></div><div class="talk" aria-live="polite"></div></div></div>
 <h3 class="chT">${h(m.howT)}</h3><ol class="chain">${m.how.map(x => `<li><p>${h(x)}</p></li>`).join('')}</ol>`; }
 };
+
+export const hookDemo = ({ t, h, src }) => { const k = t.hook; return `<div id="hook" class="demo">${J({ ...k, src })}<fieldset class="seg"><legend>${h(k.pick)}</legend>${radios(h, 'hk', k.ev.map((e, i) => [String(i), e[0]]))}</fieldset>
+<div class="two"><div><h3>${h(k.sends)}</h3><pre class="jcode" tabindex="0"></pre><button type="button" class="btn">${h(k.btn)}</button></div><div><h3>${h(k.opens)}</h3><div class="hk" aria-live="polite"><p class="fine">${h(k.wait)}</p></div></div></div></div>`; };

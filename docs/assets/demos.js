@@ -209,16 +209,21 @@ if (cr) {
 /* ---------- pricing ---------- */
 const pr = $('#pricer');
 if (pr) {
-  const t = data(pr), r = $('input[type=range]', pr), picks = $$('input[type=checkbox]', pr), cards = $$('.plan');
+  const t = data(pr), B = t.billing, us = $('[name=users]', pr), cs = $('[name=cars]', pr), picks = $$('input[type=checkbox]', pr), cards = $$('.plan'), terms = $$('[name=term]');
   const go = () => {
-    const n = +r.value, most = n >= +r.max; $('.n', pr).textContent = `${n}${most ? '+' : ''} ${t.ppl}`;
-    const want = picks.filter(p => p.checked), i = t.plans.findIndex(p => !p.users || n <= p.users), plan = t.plans[i];
-    cards.forEach((c, j) => c.classList.toggle('best', j === i));
-    const add = want.filter(p => !plan.inc.includes(p.value));
-    $('.res b', pr).textContent = plan.name; $('.res span', pr).textContent = add.length ? `${t.extra} ${add.map(p => p.dataset.name).join(', ')}` : t.none;
+    const k = terms[1].checked ? B.monthly : 1, n = +us.value, cars = +cs.value, want = picks.filter(p => p.checked), fleet = want.some(p => p.value === 'fleet'), P = v => Math.round(v * k);
+    $('.cars', pr).hidden = !fleet; $('.n', pr).textContent = `${n} ${t.ppl}`; $('.cn', pr).textContent = `${cars} ${t.car}`;
+    const more = fleet ? Math.max(0, cars - B.cars) * B.car : 0;
+    const all = t.plans.map(p => { const add = want.filter(w => !p.inc.includes(w.value)); return { p, add, sum: Math.max(P(B.min), p.flat ? P(p.price) : P(p.price * n)) + add.reduce((s, w) => s + P(t.addons[w.value] * (w.value === 'fleet' ? 1 : n)), 0) + P(more) }; });
+    const best = all.reduce((a, b) => b.sum < a.sum || b.sum === a.sum && b.p.inc.length > a.p.inc.length ? b : a), top = Math.max(...all.map(x => x.sum));
+    cards.forEach((c, i) => c.classList.toggle('best', all[i] === best));
+    $('.rn', pr).textContent = best.p.name; $('.rt', pr).textContent = `${money(best.sum)} ${t.mon}`; $('.rp span', pr).textContent = `${money(Math.round(best.sum / n))} ${t.mon}`;
+    $('.rx', pr).textContent = best.add.length || more ? `${t.plus}: ${[...best.add.map(a => a.dataset.name), more && `${cars - B.cars} ${t.carx}`].filter(Boolean).join(', ')}` : t.none;
+    $('.bars4', pr).replaceChildren(...all.map(x => { const i = el('i'); i.style.width = x.sum / top * 100 + '%'; return el('li', { className: x === best ? 'on' : '' }, el('span', { textContent: x.p.name }), el('div', {}, i), el('b', { textContent: money(x.sum) })); }));
+    $$('[data-price]').forEach(e => e.textContent = money(P(+e.dataset.price)));
     sessionStorage.setItem('want', JSON.stringify(want.map(p => p.dataset.name)));
   };
-  r.oninput = go; picks.forEach(p => p.onchange = go); go();
+  [us, cs].forEach(r => r.oninput = go); [...picks, ...terms].forEach(p => p.onchange = go); go();
   $$('[data-plan]').forEach(a => a.addEventListener('click', () => sessionStorage.setItem('plan', a.dataset.plan)));
 }
 
@@ -279,6 +284,30 @@ if (mc) {
     talk.replaceChildren(el('p', { className: 'ask', textContent: x.q }), ans); qs.forEach((b, i) => b.setAttribute('aria-pressed', i === cur));
   };
   qs.forEach((b, i) => b.onclick = () => { cur = i; go(); }); roles.forEach(r => r.onchange = go); go();
+}
+
+/* ---------- webhook to ticket ---------- */
+const hk = $('#hook');
+if (hk) {
+  const t = data(hk), rs = $$('[name=hk]', hk), box = $('.hk', hk), pick = () => t.ev[rs.findIndex(r => r.checked)];
+  const show = () => { const [title, d, s] = pick(); $('.jcode', hk).textContent = JSON.stringify({ title, description: d.trim(), severity: s }, null, 2); box.replaceChildren(el('p', { className: 'fine', textContent: t.wait })); };
+  rs.forEach(r => r.onchange = show); show();
+  $('.btn', hk).onclick = () => { const [title, d, s] = pick(); box.replaceChildren(el('article', { className: 'tk' }, el('b', { textContent: title }), el('p', { textContent: d }), el('p', { className: 'tg' }, el('span', { textContent: t.st }), el('span', { className: s, textContent: t.sev[s] }), el('small', { textContent: `${t.from}: ${t.src}` })))); };
+}
+
+/* ---------- integration catalogue ---------- */
+const find = $('#find');
+if (find) {
+  const btns = $$('.cats button'), cards = $$('.cg li'); let cat = '';
+  const go = () => {
+    const w = find.value.toLowerCase().trim().split(/\s+/).filter(Boolean); let n = 0;
+    cards.forEach(c => { c.hidden = !(!cat || c.dataset.cat === cat) || !w.every(x => c.dataset.find.includes(x)); if (!c.hidden) n++; });
+    $$('.cg').forEach(g => g.hidden = !$('li:not([hidden])', g)); $('#nofind').hidden = n > 0; $('#found').textContent = `${n} ${$('#found').dataset.w}`;
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cat));
+    history.replaceState(null, '', cat ? '#' + cat : location.pathname);
+  };
+  btns.forEach(b => b.onclick = () => { cat = b.dataset.c; go(); }); find.oninput = go;
+  if (btns.some(b => b.dataset.c && '#' + b.dataset.c === location.hash)) { cat = location.hash.slice(1); go(); }
 }
 
 /* a "write to us" button on a module page names that module */
