@@ -36,18 +36,6 @@ if (tabs.length) {
 }
 
 // Updates filter
-const pick = $('#mod');
-pick?.addEventListener('change', () => {
-  let any = false;
-  $('.chlog').classList.toggle('only', !!pick.value);
-  $$('.month').forEach(m => {
-    let n = 0;
-    $$('.news li', m).forEach(li => { li.hidden = !!pick.value && li.dataset.mod !== pick.value; if (!li.hidden) n++; });
-    const d = $('details', m); if (d) d.open = !!pick.value && n > 0;
-    m.hidden = !!pick.value && !n; any ||= n > 0;
-  });
-  $('#none').hidden = any;
-});
 
 // Contact: no backend yet, so the form opens a filled-in e-mail
 const form = $('form');

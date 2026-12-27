@@ -6,10 +6,9 @@ import { modules, plans, addons, billing } from './src/modules.mjs';
 import { integrations, cats } from './src/integrations.mjs';
 import { art, street } from './src/art.mjs';
 import { caps, media, clips } from './src/media.mjs';
-import { phases, months, total } from './src/history.mjs';
+import { fresh, also, newsText } from './src/news.mjs';
 import { demos, boardDemo, hookDemo } from './src/demos.mjs';
 const site = JSON.parse(readFileSync('site.config.json', 'utf8'));
-const updates = JSON.parse(readFileSync('src/updates.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const h = s => esc(String(s).replaceAll('{name}', site.name).replaceAll('{company}', site.company));
 const list = a => `<ul class="ticks">${a.map(x => `<li>${h(x)}</li>`).join('')}</ul>`;
@@ -48,12 +47,16 @@ const page = (c, { root, home, path, title, desc, body, current }) => {
 <a class="btn" href="${home}#contact">${h(c.cta)}</a>
 </div></header>
 <main id="main">${body}</main>
-<footer class="foot"><div class="wrap"><ul class="all">${modules.map(m => `<li><a href="${home}modules/${m.k}/">${h(m.name[L(c)])}</a></li>`).join('')}</ul><p>${h(c.footer)}</p><p><a href="${site.companyUrl}">${site.companyUrl.replace('https://', '')}</a></p></div></footer>
+<footer class="foot"><div class="wrap">
+<div class="fb"><a class="brand" href="${home}">${logo}${h(site.name)}</a><p>${h(tr(ui.foot.p, L(c)))}</p></div>
+<nav aria-labelledby="f-mod"><h2 id="f-mod">${h(ui.nav[0][1][L(c)])}</h2><ul class="fm">${modules.map(m => `<li><a href="${home}modules/${m.k}/">${h(m.name[L(c)])}</a></li>`).join('')}</ul></nav>
+<nav aria-labelledby="f-site"><h2 id="f-site">${h(tr(ui.foot.site, L(c)))}</h2><ul>${ui.nav.slice(1).map(([u, x]) => `<li><a href="${home}${u}">${h(x[L(c)])}</a></li>`).join('')}</ul></nav>
+<div><h2>${h(tr(ui.foot.contact, L(c)))}</h2><ul><li><a href="tel:${tel}">${site.phone}</a></li><li><a href="mailto:${site.email}">${site.email}</a></li><li>${h(c.addressVal)}</li></ul></div>
+<div class="fl"><p>${h(c.footer)} <a href="${site.companyUrl}">${site.companyUrl.replace('https://', '')}</a></p><a href="${other || './'}" lang="${c.other}" hreflang="${c.other}">${h(c.otherLabel)}</a></div>
+</div></footer>
 </body></html>`;
 };
 
-const news = (c, items) => `<ul class="news">${items.map(i => `<li data-mod="${i.module}"><b>${h(c.mods[i.module])}</b><p>${h(i[c.lang])}</p></li>`).join('')}</ul>`;
-const monthName = (c, m) => { const [y, n] = m.split('-'); return `${c.months[n - 1]} ${y}`; };
 
 const parts = (c, root) => {
   const d = c.demo, img = (n, alt, w = 1600, ht = 996, lazy = true) => `<img src="${root}assets/img/${n}-${c.lang}.webp" width="${w}" height="${ht}" alt="${h(alt)}"${lazy ? ' loading="lazy"' : ''}>`;
@@ -86,8 +89,6 @@ const parts = (c, root) => {
 
 <section class="section langs"><div class="wrap"><div><h2>${h(c.langTitle)}</h2><p class="sub">${h(c.langText)}</p></div>
 <table class="pairs"><tbody>${c.langRows.map(([a, b]) => `<tr><td lang="ka">${h(a)}</td><td lang="en">${h(b)}</td></tr>`).join('')}</tbody></table></div></section>`,
-    updates: `<section class="section"><div class="wrap"><h2>${h(c.updatesTitle)}</h2><p class="sub">${monthName(c, updates[0].month)}</p>${news(c, updates[0].items.filter((x, i, a) => a.findIndex(y => y.module === x.module) === i).slice(0, 5))}
-<p class="more"><a href="updates/">${h(c.updatesAll)}</a></p></div></section>`,
     contact: `<section class="section contact" id="contact"><div class="wrap"><div><h2>${h(c.contactTitle)}</h2><p class="sub">${h(c.contactLead)}</p>
 <dl><div><dt>${h(c.phone)}</dt><dd><a href="tel:${tel}">${site.phone}</a></dd></div><div><dt>${h(c.email)}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div><div><dt>${h(c.address)}</dt><dd>${h(c.addressVal)}</dd></div></dl></div>
 <form novalidate data-to="${site.email}" data-subject="${h(c.form.subject)}: ${h(site.name)}" data-err="${h(c.form.err)}">
@@ -140,8 +141,7 @@ ${devBlock(t, 'integrations/api/')}
 ${customBlock(D)}
 ${p.portals}
 ${appBlock(t)}
-<section class="section teaser"><div class="wrap"><h2>${h(t.hist.teaser)}</h2><p class="sub">${h(t.hist.p.replace('{n}', total.toLocaleString('en-US').replace(/,/g, '\u00a0')))}</p>${histChart(c, t, 'updates/')}<p class="more"><a href="updates/">${h(t.hist.more)}</a></p></div></section>
-${p.updates}
+${newsTeaser(c, t)}
 ${p.contact}`;
 };
 
@@ -207,24 +207,15 @@ const priceBody = (c, root) => {
 <h2 class="cmpT">${h(P.cmp)}</h2><div class="scroll" tabindex="0"><table class="cmp"><thead><tr><th scope="col">${h(P.module)}</th>${plans.map(p => `<th scope="col">${p.name}</th>`).join('')}</tr></thead><tbody>${M.map(m => { const q = m.sub || m.k; return `<tr><th scope="row"><a href="../modules/${m.k}/">${h(m.name)}</a></th>${plans.map(p => fixed({ k: q }) || p.inc.includes(q) ? `<td class="y">${h(P.incl)}</td>` : `<td>+${addons[q]}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div><p class="fine">${h(P.custom)}</p></div></section>${band(t, '../')}`;
 };
 
-const day = (c, d) => { const [y, m, n] = d.split('-').map(Number), w = c.months[m - 1]; return c.lang === 'ka' ? `${n} ${w}, ${y}` : `${n} ${w} ${y}`; };
-const histChart = (c, t, link) => {
-  const all = []; for (let y = 2024, m = 3; y < 2027; m === 12 ? (y++, m = 1) : m++) all.push(`${y}-${String(m).padStart(2, '0')}`);
-  const max = Math.max(...Object.values(months)), has = new Set(phases.flatMap(p => p.e.map(e => e[0].slice(0, 7))));
-  return `<div class="hchart" role="group" aria-label="${h(t.hist.chart)}">${all.map(k => { const v = months[k] || 0, tip = `${monthName(c, k)}: ${v} ${t.hist.ch}`; return `<${has.has(k) ? `a href="${link}#m-${k}"` : 'span'} class="hb" title="${h(tip)}" aria-label="${h(tip)}"><i style="height:${v ? Math.max(3, v / max * 100) : 0}%"></i>${k.endsWith('-01') || k === '2024-03' ? `<b>${k.slice(0, 4)}</b>` : ''}</${has.has(k) ? 'a' : 'span'}>`; }).join('')}</div>`;
-};
 const platBody = (c, root) => { const t = tr(ui, L(c)); return `<section class="section lead-s plat"><div class="wrap"><h1>${h(t.plat.h)}</h1><p class="lead">${h(t.plat.p)}</p></div></section>${parts(c, root).support}${band(t, '../')}`; };
 
+const newsTeaser = (c, t) => { const i = L(c); return `<section class="section"><div class="wrap"><h2>${h(newsText.home[i])}</h2><ul class="fresh3">${fresh.slice(0, 3).map(([k, m, , , a, b]) => `<li style="--c:${by(m).c}"><a href="updates/#new-${k}">${ico(by(m))}<b>${h(a[i])}</b></a><p>${h(b[i])}</p></li>`).join('')}</ul><p class="more"><a href="updates/">${h(newsText.all[i])}</a></p></div></section>`; };
 const updatesBody = (c, root) => {
-  const i = L(c), t = tr(ui, i), full = Object.fromEntries(updates.map(m => [m.month, m.items])), top = phases.flatMap(p => p.e);
-  const list = Object.keys(months).filter(k => full[k]?.length || top.some(e => e[0].startsWith(k))).sort().reverse();
-  const mods = [...new Set(updates.flatMap(m => m.items.map(x => x.module)))].sort((a, b) => c.mods[a].localeCompare(c.mods[b], c.lang));
-  return `<section class="section lead-s"><div class="wrap"><h1>${h(c.updatesPage)}</h1><p class="lead">${h(t.hist.p.replace('{n}', total.toLocaleString('en-US').replace(/,/g, '\u00a0')))}</p>
-<p class="fine">${h(t.hist.chart)}. ${h(t.hist.hint)}</p>${histChart(c, t, '')}
-<p class="pick"><label for="mod">${h(c.filter)}</label><select id="mod"><option value="">${h(c.all)}</option>${mods.map(m => `<option value="${m}">${h(c.mods[m])}</option>`).join('')}</select></p><p id="none" hidden>${h(c.emptyFilter)}</p>
-<div class="chlog">${list.map(k => `<section class="month" id="m-${k}"><header><h2>${monthName(c, k)}</h2><p>${months[k]} ${h(t.hist.ch)}</p></header><div>
-<ul class="hl">${top.filter(e => e[0].startsWith(k)).reverse().map(([, q, a, b]) => { const m = q && by(q); return `<li style="--c:${m ? m.c : '#1c3252'}"><h3>${m ? `<a href="../modules/${q}/">${ico(m)}${h(a[i])}</a>` : h(a[i])}</h3><p>${h(b[i])}</p></li>`; }).join('')}</ul>
-${full[k]?.length ? `<details><summary>${h(t.hist.all.replace('{n}', full[k].length))}</summary>${news(c, full[k])}</details>` : ''}</div></section>`).join('')}</div></div></section>${band(t, '../')}`;
+  const i = L(c), t = tr(ui, i), N = tr(newsText, i);
+  return `<section class="section lead-s"><div class="wrap"><h1>${h(N.h)}</h1><p class="lead">${h(N.p)}</p>
+<ul class="probs">${fresh.map(([k, m, , q]) => `<li style="--c:${by(m).c}"><a href="#new-${k}">${ico(by(m))}<span>${h(q[i])}</span></a></li>`).join('')}</ul></div></section>
+${fresh.map(([k, m, v, , a, b]) => { const M = by(m); return `<section class="feat" id="new-${k}" style="--c:${M.c}"><div class="wrap"><div><p class="fmod">${ico(M)}${h(M.name[i])}</p><h2>${h(a[i])}</h2><p class="sub">${h(b[i])}</p><p class="acts"><a class="btn" href="../#contact" data-one="${h(M.name[i])}">${h(N.show)}</a><a href="../modules/${m}/">${h(N.mod)}</a></p></div>${v ? video(c, root, v, t, a[i], 1) : `<div class="shot"><a href="${root}assets/img/portal-${c.lang}.webp" data-zoom="${h(t.clip.close)}"><img loading="lazy" width="1600" height="1000" src="${root}assets/img/portal-${c.lang}.webp" alt="${h(caps.portal[i])}"></a></div>`}</div></section>`; }).join('')}
+<section class="section"><div class="wrap"><h2>${h(N.also)}</h2><ul class="fresh3">${also.map(([m, a, b]) => `<li style="--c:${by(m).c}"><a href="../modules/${m}/">${ico(by(m))}<b>${h(a[i])}</b></a><p>${h(b[i])}</p></li>`).join('')}</ul></div></section>${band({ ...t, bandT: N.bandT, bandP: N.bandP }, '../')}`;
 };
 
 rmSync('docs', { recursive: true, force: true });
