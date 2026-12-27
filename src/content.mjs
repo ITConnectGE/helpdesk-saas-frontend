@@ -5,11 +5,7 @@ ka: {
   title: '{name}: მხარდაჭერა, ვიზიტები და ინვოისები ერთ სისტემაში',
   desc: 'თიქეთები, კლიენტის პორტალი, ვიზიტები, CRM, ფინანსები და HR ერთ სისტემაში, ქართულად და ინგლისურად.',
   skip: 'კონტენტზე გადასვლა', menu: 'მენიუ',
-  nav: [['#screens','ფუნქციები'],['#portals','პორტალები'],['#modules','მოდულები'],['#control','მართვა'],['updates/','განახლებები']],
   cta: 'დაგვიკავშირდით',
-  h1: 'კლიენტის წერილიდან გადახდილ ინვოისამდე, ერთ სისტემაში',
-  lead: '{name} აერთიანებს თიქეთებს, ვიზიტებს, ჩატსა და ფინანსებს. კლიენტი ხედავს, რა ხდება მის მოთხოვნაზე, გუნდი კი იმას, რაც გასაკეთებელია.',
-  see: 'ნახეთ ეკრანები',
   demo: {
     title: 'ერთი თიქეთი ორი მხრიდან', hint: 'აირჩიეთ ეტაპი და ნახეთ, რას ხედავს ამ დროს თითოეული მხარე.',
     client: 'კლიენტი ხედავს', staff: 'გუნდი ხედავს', subject: 'მეორე სართულზე Wi-Fi წყდება',
@@ -34,12 +30,6 @@ ka: {
     ['portal','კლიენტის პორტალი','კლიენტი აღარ რეკავს, რომ გაიგოს, რა ხდება. შედის და ხედავს.',['თიქეთის გახსნა ტექსტით, ფაილებით და სქრინშოტით','პროგრესი და პასუხისმგებელი სპეციალისტი','ჩატი სპეციალისტთან და გადმორეკვის მოთხოვნა','SOS ღილაკი გადაუდებელი შემთხვევისთვის','ინვოისები, გადახდები და რეპორტები','რამდენიმე კომპანია ერთი ანგარიშით']],
     ['myday','თანამშრომლის პორტალი','ტელეფონშიც და კომპიუტერშიც თანამშრომელი ხედავს თავის დღეს: სად მიდის და რა აქვს გასაკეთებელი.',['დღის ვიზიტები: გზაში ვარ, დავიწყე, დავასრულე','მინიჭებული თიქეთები და სამუშაო დროის აღრიცხვა','ჩატი კოლეგებთან, ჯგუფებით და ფაილებით','შვებულების, ავანსის და ზეგანაკვეთურის მოთხოვნა','მოსვლისა და წასვლის მონიშვნა','შეტყობინებები, მშვიდი საათებით']]
   ],
-  modulesTitle: 'მოდულები', modulesLead: 'თიქეთები ყოველთვის ჩართულია. დანარჩენს რთავთ მაშინ, როცა დაგჭირდებათ.',
-  modules: [
-    ['კლიენტთან მუშაობა',[['ვიზიტები','დაგეგმვა, მარშრუტი, დადასტურება ადგილზე'],['CRM','კონტაქტები, გარიგებები, ზარები, ავტომატიზაცია'],['SMS','შეტყობინებები კლიენტებსა და გუნდს'],['ჩატი','მიმოწერა გუნდში და კლიენტთან, რეალურ დროში']]],
-    ['გუნდი',[['HR','შვებულება, დასწრება, დოკუმენტები, სტრუქტურა'],['კალენდარი','ღონისძიებები, შვებულებები და ვიზიტები ერთად'],['დოკუმენტაცია','შიდა ცოდნის ბაზა ვერსიებით და წვდომით'],['თამაშები','ჭადრაკი და გუნდური თამაშები შესვენებისთვის']]],
-    ['ფული და რესურსი',[['ფინანსები','ინვოისები, ხელშეკრულებები, ჩარიცხვები'],['ავტოპარკი','მანქანები რუკაზე, მარშრუტები, სერვისი'],['AI ასისტენტი','კითხვები თქვენს მონაცემებზე, ჩატის ფანჯრიდან']]]
-  ],
   supportTitle: 'მხარდაჭერა, რომელიც ვადას არ ტოვებს',
   support: [['SLA და ვადები','ყოველ პრიორიტეტს თავისი ვადა აქვს. ვადაგადაცილებული და რისკის ქვეშ მყოფი თიქეთები დღის შეჯამებაში მოდის.'],['ონლაინ ჩატი','კლიენტი პორტალიდან წერს თავის სპეციალისტს. პასუხი მაშინვე ჩანს, წაუკითხავზე კი შეხსენება მიდის.'],['SOS','გადაუდებელი თიქეთი სიის თავში ხვდება და დახურვამდე იქ რჩება.'],['შეფასება','დახურვის შემდეგ კლიენტი აფასებს მუშაობას ერთიდან ხუთ ვარსკვლავამდე.']],
   controlTitle: 'მართვის შესაძლებლობები',
@@ -61,11 +51,7 @@ en: {
   title: '{name}: support, visits and invoices in one system',
   desc: 'Tickets, a customer portal, field visits, CRM, finance and HR in one system, in Georgian and English.',
   skip: 'Skip to content', menu: 'Menu',
-  nav: [['#screens','Features'],['#portals','Portals'],['#modules','Modules'],['#control','Management'],['updates/','Updates']],
   cta: 'Contact us',
-  h1: 'From a client’s message to a paid invoice, in one system',
-  lead: '{name} brings tickets, visits, chat and finance together. Clients see what is happening with their request, and your team sees what needs doing.',
-  see: 'See the screens',
   demo: {
     title: 'One ticket from both sides', hint: 'Pick a stage to see what each side is looking at.',
     client: 'The client sees', staff: 'The team sees', subject: 'Wi-Fi drops on the second floor',
@@ -89,12 +75,6 @@ en: {
   portals: [
     ['portal','Customer portal','Clients no longer call to ask what is going on. They sign in and see it.',['Open a ticket with text, files and screenshots','Progress and the specialist in charge','Chat with the specialist or request a call back','An SOS button for emergencies','Invoices, payments and reports','Several companies under one account']],
     ['myday','Employee portal','On a phone or a computer, employees see their day: where they are going and what is waiting.',['Today’s visits: on my way, started, done','Assigned tickets and time tracking','Chat with colleagues, with groups and files','Leave, salary advance and overtime requests','Check-in and check-out','Notifications with quiet hours']]
-  ],
-  modulesTitle: 'Modules', modulesLead: 'Tickets are always on. Switch on the rest when you need it.',
-  modules: [
-    ['Working with clients',[['Visits','Planning, routes, sign-off on site'],['CRM','Contacts, deals, calls, automation'],['SMS','Messages to clients and the team'],['Chat','Real-time messages within the team and with clients']]],
-    ['Team',[['HR','Leave, attendance, documents, structure'],['Calendar','Events, leave and visits together'],['Documentation','Internal knowledge base with versions and access'],['Games','Chess and team games for a break']]],
-    ['Money and resources',[['Finance','Invoices, contracts, incoming payments'],['Fleet','Cars on the map, trips, servicing'],['AI assistant','Ask about your own data from a chat window']]]
   ],
   supportTitle: 'Support that keeps its deadlines',
   support: [['SLA and deadlines','Each priority has its own deadline. Overdue and at-risk tickets arrive in a daily digest.'],['Online chat','Clients write to their specialist from the portal. Replies show at once, and unread messages trigger a reminder.'],['SOS','An emergency ticket goes to the top of the list and stays there until it is closed.'],['Ratings','After a ticket closes, the client rates the work from one to five stars.']],

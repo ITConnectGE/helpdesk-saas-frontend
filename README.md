@@ -9,12 +9,18 @@ The build writes `docs/`, which GitHub Pages serves from `main`. Commit `docs/` 
 | To change | Edit |
 |---|---|
 | Product name, URL, phone, e-mail | `site.config.json` |
-| Page copy, both languages | `src/content.mjs` |
+| Modules, integrations, plans (one entry each) | `src/modules.mjs` |
+| Headings, buttons and demo data | `src/ui.mjs` |
+| Ticket demo, screens, portals, contact form copy | `src/content.mjs` |
+| Interactive blocks | `src/demos.mjs` (markup), `src/assets/demos.js` (behaviour) |
+| Partner logos | `src/assets/logos/` |
 | Updates list | `src/updates.json` |
 | Styles and behaviour | `src/assets/site.css`, `src/assets/site.js` |
 | Screenshots | `src/assets/img/<screen>-<ka or en>.webp` |
 
 Screenshots show made-up companies and people. This repository is public: never add screenshots with client data.
+
+`ready: 0` on an integration shows it as available on request. Prices are hidden until `price` is filled in for each plan and `showPrices` is `true`.
 
 The contact form has no backend. It opens a filled-in e-mail in the visitor's mail app.
 
