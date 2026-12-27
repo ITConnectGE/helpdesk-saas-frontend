@@ -39,10 +39,12 @@ if (tabs.length) {
 const pick = $('#mod');
 pick?.addEventListener('change', () => {
   let any = false;
+  $('.chlog').classList.toggle('only', !!pick.value);
   $$('.month').forEach(m => {
     let n = 0;
-    $$('li', m).forEach(li => { li.hidden = !!pick.value && li.dataset.mod !== pick.value; li.style.display = li.hidden ? 'none' : ''; if (!li.hidden) n++; });
-    m.hidden = !n; any ||= n > 0;
+    $$('.news li', m).forEach(li => { li.hidden = !!pick.value && li.dataset.mod !== pick.value; if (!li.hidden) n++; });
+    const d = $('details', m); if (d) d.open = !!pick.value && n > 0;
+    m.hidden = !!pick.value && !n; any ||= n > 0;
   });
   $('#none').hidden = any;
 });

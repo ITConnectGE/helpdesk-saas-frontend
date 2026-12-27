@@ -52,7 +52,7 @@ const page = (c, { root, home, path, title, desc, body, current }) => {
 </body></html>`;
 };
 
-const news = (c, items) => `<ul class="news">${items.map(i => `<li data-mod="${i.module}"><b>${h(c.mods[i.module])}<small>${h(c.types[i.type])}</small></b><p>${h(i[c.lang])}</p></li>`).join('')}</ul>`;
+const news = (c, items) => `<ul class="news">${items.map(i => `<li data-mod="${i.module}"><b>${h(c.mods[i.module])}</b><p>${h(i[c.lang])}</p></li>`).join('')}</ul>`;
 const monthName = (c, m) => { const [y, n] = m.split('-'); return `${c.months[n - 1]} ${y}`; };
 
 const parts = (c, root) => {
@@ -140,7 +140,7 @@ ${devBlock(t, 'integrations/api/')}
 ${customBlock(D)}
 ${p.portals}
 ${appBlock(t)}
-<section class="section teaser"><div class="wrap"><h2>${h(t.hist.teaser)}</h2><p class="sub">${h(t.hist.p.replace('{n}', total.toLocaleString('en-US').replace(/,/g, '\u00a0')))}</p>${histChart(c, t, 'history/')}<p class="more"><a href="history/">${h(t.hist.more)}</a></p></div></section>
+<section class="section teaser"><div class="wrap"><h2>${h(t.hist.teaser)}</h2><p class="sub">${h(t.hist.p.replace('{n}', total.toLocaleString('en-US').replace(/,/g, '\u00a0')))}</p>${histChart(c, t, 'updates/')}<p class="more"><a href="updates/">${h(t.hist.more)}</a></p></div></section>
 ${p.updates}
 ${p.contact}`;
 };
@@ -213,21 +213,18 @@ const histChart = (c, t, link) => {
   const max = Math.max(...Object.values(months)), has = new Set(phases.flatMap(p => p.e.map(e => e[0].slice(0, 7))));
   return `<div class="hchart" role="group" aria-label="${h(t.hist.chart)}">${all.map(k => { const v = months[k] || 0, tip = `${monthName(c, k)}: ${v} ${t.hist.ch}`; return `<${has.has(k) ? `a href="${link}#m-${k}"` : 'span'} class="hb" title="${h(tip)}" aria-label="${h(tip)}"><i style="height:${v ? Math.max(3, v / max * 100) : 0}%"></i>${k.endsWith('-01') || k === '2024-03' ? `<b>${k.slice(0, 4)}</b>` : ''}</${has.has(k) ? 'a' : 'span'}>`; }).join('')}</div>`;
 };
-const histBody = (c, root) => {
-  const i = L(c), t = tr(ui, i), seen = new Set(), n = total.toLocaleString('en-US').replace(/,/g, '\u00a0');
-  return `<section class="section lead-s"><div class="wrap"><h1>${h(t.hist.h)}</h1><p class="lead">${h(t.hist.p.replace('{n}', n))}</p>
-<h2 class="hct">${h(t.hist.chart)}</h2><p class="fine">${h(t.hist.hint)}</p>${histChart(c, t, '')}
-<div class="hist">${phases.map(p => `<section><header><b>${p.y}</b><h2>${h(p.h[i])}</h2></header><ol>${p.e.map(([d, k, a, b]) => { const m = k && by(k), mk = d.slice(0, 7), id = seen.has(mk) ? '' : ` id="m-${mk}"`; seen.add(mk); return `<li${id} style="--c:${m ? m.c : '#1c3252'}"><time datetime="${d}">${day(c, d)}</time><div><h3>${h(a[i])}</h3><p>${h(b[i])}</p>${m ? `<a href="../modules/${k}/">${ico(m)}${h(m.name[i])}</a>` : ''}</div></li>`; }).join('')}</ol></section>`).join('')}</div>
-<p class="more"><a href="../updates/">${h(t.hist.upd)}</a></p></div></section>${band(t, '../')}`;
-};
-
 const platBody = (c, root) => { const t = tr(ui, L(c)); return `<section class="section lead-s plat"><div class="wrap"><h1>${h(t.plat.h)}</h1><p class="lead">${h(t.plat.p)}</p></div></section>${parts(c, root).support}${band(t, '../')}`; };
 
-const updatesBody = c => {
-  const mods = [...new Set(updates.flatMap(m => m.items.map(i => i.module)))].sort((a, b) => c.mods[a].localeCompare(c.mods[b], c.lang));
-  return `<section class="section"><div class="wrap"><h1>${h(c.updatesPage)}</h1><p class="sub">${h(c.updatesLead)}</p>
+const updatesBody = (c, root) => {
+  const i = L(c), t = tr(ui, i), full = Object.fromEntries(updates.map(m => [m.month, m.items])), top = phases.flatMap(p => p.e);
+  const list = Object.keys(months).filter(k => full[k]?.length || top.some(e => e[0].startsWith(k))).sort().reverse();
+  const mods = [...new Set(updates.flatMap(m => m.items.map(x => x.module)))].sort((a, b) => c.mods[a].localeCompare(c.mods[b], c.lang));
+  return `<section class="section lead-s"><div class="wrap"><h1>${h(c.updatesPage)}</h1><p class="lead">${h(t.hist.p.replace('{n}', total.toLocaleString('en-US').replace(/,/g, '\u00a0')))}</p>
+<p class="fine">${h(t.hist.chart)}. ${h(t.hist.hint)}</p>${histChart(c, t, '')}
 <p class="pick"><label for="mod">${h(c.filter)}</label><select id="mod"><option value="">${h(c.all)}</option>${mods.map(m => `<option value="${m}">${h(c.mods[m])}</option>`).join('')}</select></p><p id="none" hidden>${h(c.emptyFilter)}</p>
-${updates.filter(m => m.items.length).map(m => `<section class="month"><h2>${monthName(c, m.month)}</h2>${news(c, m.items)}</section>`).join('')}</div></section>`;
+<div class="chlog">${list.map(k => `<section class="month" id="m-${k}"><header><h2>${monthName(c, k)}</h2><p>${months[k]} ${h(t.hist.ch)}</p></header><div>
+<ul class="hl">${top.filter(e => e[0].startsWith(k)).reverse().map(([, q, a, b]) => { const m = q && by(q); return `<li style="--c:${m ? m.c : '#1c3252'}"><h3>${m ? `<a href="../modules/${q}/">${ico(m)}${h(a[i])}</a>` : h(a[i])}</h3><p>${h(b[i])}</p></li>`; }).join('')}</ul>
+${full[k]?.length ? `<details><summary>${h(t.hist.all.replace('{n}', full[k].length))}</summary>${news(c, full[k])}</details>` : ''}</div></section>`).join('')}</div></div></section>${band(t, '../')}`;
 };
 
 rmSync('docs', { recursive: true, force: true });
@@ -248,7 +245,9 @@ for (const c of Object.values(content)) {
   for (const x of integrations) put(`integrations/${x.k}/`, `${x.name[i]}: {name}`, x.p[i], (c, r) => intBody(c, r, x.k));
   put('pricing/', `${t.price.h}: {name}`, t.price.p, priceBody);
   put('platform/', `${t.plat.h}: {name}`, t.plat.p, platBody);
-  put('history/', `${t.hist.h}: {name}`, t.hist.p.replace('{n}', total), histBody);
   put('updates/', `${c.updatesPage}: {name}`, c.updatesLead, updatesBody);
+  // the old history address leads to the merged page
+  mkdirSync(base + 'history', { recursive: true });
+  writeFileSync(`${base}history/index.html`, `<!doctype html><html lang="${c.lang}"><meta charset="utf-8"><title>${h(c.updatesPage)}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../updates/"><a href="../updates/">${h(c.updatesPage)}</a></html>`);
 }
 console.log('built', site.name, count, 'pages');
